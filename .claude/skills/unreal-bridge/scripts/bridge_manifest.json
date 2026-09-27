@@ -36,7 +36,7 @@
       "TIMER"
     ]
   },
-  "generated_at": "2026-09-27T10:28:50+00:00",
+  "generated_at": "2026-09-27T10:46:35+00:00",
   "libraries": {
     "UnrealBridgeAnimLibrary": {
       "functions": {
@@ -29624,7 +29624,6 @@
       }
     }
   },
-  "project_path": "E:/WorkSpace/KeyGame/Key.uproject",
   "structs": {
     "BridgeAbilityCooldownInfo": [
       "ability_class_name",

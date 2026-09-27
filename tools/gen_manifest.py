@@ -418,6 +418,8 @@ def _cli() -> int:
         print(f"ERROR: no JSON line in script output:\n{manifest_text[:500]}", file=sys.stderr)
         return 1
 
+    # Deployment identity belongs to this invocation, not the versioned API contract.
+    proj_uproject = (last_json.pop("project_path", "") or "").strip()
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(last_json, f, indent=2, ensure_ascii=False, sort_keys=True)
@@ -447,7 +449,6 @@ def _cli() -> int:
         # or vendored with the .uplugin under Plugin/UnrealBridge (as in Key).
         # Resolve the actual descriptor location so regeneration does not
         # create a second, inactive Content/Python tree beside a nested plugin.
-        proj_uproject = (last_json.get("project_path") or "").strip()
         if proj_uproject:
             project_plugin = os.path.join(
                 os.path.dirname(proj_uproject), "Plugins", "UnrealBridge"

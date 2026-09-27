@@ -589,7 +589,7 @@ replaced when `replace_existing=True`.
 
 ```python
 paths = unreal.UnrealBridgeAssetLibrary.import_ui_textures(
-    [r'K:\Exports\SP_ComHpBarBg.png'],
+    ['<export-directory>/SP_ComHpBarBg.png'],
     '/Game/UI/HUD/Textures',
     False,
     True)

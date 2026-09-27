@@ -670,6 +670,7 @@ non-unit scale also changes the render target size and is intended for explicit
 supersampling tests, not as a substitute for project DPI layout.
 
 ```python
+import unreal
 from unreal_bridge import UMG
 
 result = UMG.render_widget_blueprint_to_png(
@@ -677,7 +678,8 @@ result = UMG.render_widget_blueprint_to_png(
     logical_width=1280,
     logical_height=720,
     scale=1.0,
-    output_file='K:/Project/Key/Saved/UIValidation/iteration-001/actual-design.png')
+    output_file=unreal.Paths.convert_relative_path_to_full(
+        unreal.Paths.project_saved_dir() + 'UIValidation/iteration-001/actual-design.png'))
 print(result.success, result.output_file, result.width, result.height, result.error)
 ```
 

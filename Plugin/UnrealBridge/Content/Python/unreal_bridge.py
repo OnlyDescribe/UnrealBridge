@@ -16,7 +16,7 @@ structural rather than mnemonic.
 
 import unreal
 
-_GENERATED_AT = '2026-09-27T10:28:50+00:00'
+_GENERATED_AT = '2026-09-27T10:46:35+00:00'
 _UE_VERSION = '5.8.3-0+UE5'
 
 class Anim:
