@@ -62,6 +62,8 @@ GENERAL_CALLERS = {
 }
 
 LOCAL_PLAYER_CALLERS = {
+    "ResolvePIEMouseTarget",
+    "GetPawnMeshDebug",
     "GetAgentObservation",
     "ApplyMovementInput",
     "ApplyLookInput",
@@ -140,8 +142,8 @@ class GameplayWorldRoutingContractTests(unittest.TestCase):
             len(LOCAL_PLAYER_CALLERS) + 1,
         )
         self.assertEqual(len(GENERAL_CALLERS), 39)
-        self.assertEqual(len(LOCAL_PLAYER_CALLERS), 31)
-        self.assertEqual(len(GENERAL_CALLERS | LOCAL_PLAYER_CALLERS), 70)
+        self.assertEqual(len(LOCAL_PLAYER_CALLERS), 33)
+        self.assertEqual(len(GENERAL_CALLERS | LOCAL_PLAYER_CALLERS), 72)
         self.assertTrue(GENERAL_CALLERS.isdisjoint(LOCAL_PLAYER_CALLERS))
 
     def test_no_independent_pie_context_scans_bypass_typed_sources(self) -> None:

@@ -17,6 +17,11 @@
       "WHILE_PIE",
       "WHILE_SUBJECT_ALIVE"
     ],
+    "BridgePIEMouseButton": [
+      "LEFT",
+      "MIDDLE",
+      "RIGHT"
+    ],
     "BridgeTrigger": [
       "ACTOR_LIFECYCLE",
       "ANIM_NOTIFY",
@@ -31,7 +36,7 @@
       "TIMER"
     ]
   },
-  "generated_at": "2026-08-30T15:57:44+00:00",
+  "generated_at": "2026-09-27T10:28:50+00:00",
   "libraries": {
     "UnrealBridgeAnimLibrary": {
       "functions": {
@@ -887,6 +892,30 @@
           ],
           "returns": "Array[BridgeStateMachineInfo]"
         },
+        "get_anim_graph_node_object_path": {
+          "doc": "X.get_anim_graph_node_object_path(anim_blueprint_path, graph_name, node_guid) -> str",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "anim_blueprint_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_name",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "node_guid",
+              "type": ""
+            }
+          ],
+          "returns": "str"
+        },
         "get_anim_graph_nodes": {
           "doc": "X.get_anim_graph_nodes(anim_blueprint_path) -> Array[BridgeAnimGraphNodeInfo]",
           "params": [
@@ -1408,6 +1437,30 @@
             }
           ],
           "returns": "bool"
+        },
+        "repair_imported_anim_sequence_tracks": {
+          "doc": "X.repair_imported_anim_sequence_tracks(sequence_paths, secondary_motion_bone_prefixes, convert_ue_anim_additive_scale) -> Array[str]",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "sequence_paths",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "secondary_motion_bone_prefixes",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "convert_ue_anim_additive_scale",
+              "type": ""
+            }
+          ],
+          "returns": "Array[str]"
         },
         "set_anim_graph_node_position": {
           "doc": "X.set_anim_graph_node_position(anim_blueprint_path, graph_name, node_guid, pos_x, pos_y) -> bool",
@@ -2359,6 +2412,36 @@
             }
           ],
           "returns": "(int64, out_asset_count=int32)"
+        },
+        "import_ui_textures": {
+          "doc": "X.import_ui_textures(source_filenames, destination_path, replace_existing, save) -> Array[str]",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "source_filenames",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "destination_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "replace_existing",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "save",
+              "type": ""
+            }
+          ],
+          "returns": "Array[str]"
         },
         "list_assets_under_path": {
           "doc": "X.list_assets_under_path(folder_path, include_subfolders) -> Array[SoftObjectPath]",
@@ -8931,6 +9014,24 @@
           ],
           "returns": "Array[BridgeCompileResult]"
         },
+        "conform_pie_viewport_size": {
+          "doc": "X.conform_pie_viewport_size(width, height) -> bool",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "width",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "height",
+              "type": ""
+            }
+          ],
+          "returns": "bool"
+        },
         "create_new_level": {
           "doc": "X.create_new_level(save_existing) -> bool",
           "params": [
@@ -9924,6 +10025,24 @@
         "start_pie": {
           "doc": "X.start_pie() -> bool",
           "params": [],
+          "returns": "bool"
+        },
+        "start_pie_in_new_window": {
+          "doc": "X.start_pie_in_new_window(width, height) -> bool",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "width",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "height",
+              "type": ""
+            }
+          ],
           "returns": "bool"
         },
         "start_simulate": {
@@ -11436,6 +11555,18 @@
           ],
           "returns": "bool"
         },
+        "click_pie_mouse_button": {
+          "doc": "X.click_pie_mouse_button(button) -> BridgePIEMouseInputResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "button",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePIEMouseInputResult"
+        },
         "create_input_action": {
           "doc": "X.create_input_action(package_path, value_type, description=\"\", save=True) -> str",
           "params": [
@@ -12057,6 +12188,11 @@
           "params": [],
           "returns": "float"
         },
+        "get_pawn_mesh_debug": {
+          "doc": "X.get_pawn_mesh_debug() -> Map[str, str]",
+          "params": [],
+          "returns": "Map[str, str]"
+        },
         "get_pawn_right_vector": {
           "doc": "X.get_pawn_right_vector() -> Vector or None",
           "params": [],
@@ -12105,6 +12241,11 @@
           "doc": "X.get_pie_frame_number() -> int64",
           "params": [],
           "returns": "int64"
+        },
+        "get_pie_mouse_input_state": {
+          "doc": "X.get_pie_mouse_input_state() -> BridgePIEMouseInputState",
+          "params": [],
+          "returns": "BridgePIEMouseInputState"
         },
         "get_pie_num_ai_controllers": {
           "doc": "X.get_pie_num_ai_controllers() -> int32",
@@ -12496,6 +12637,11 @@
           ],
           "returns": "Vector2D or None"
         },
+        "release_all_pie_mouse_buttons": {
+          "doc": "X.release_all_pie_mouse_buttons() -> BridgePIEMouseInputResult",
+          "params": [],
+          "returns": "BridgePIEMouseInputResult"
+        },
         "remove_ia_mapping_from_imc": {
           "doc": "X.remove_ia_mapping_from_imc(mapping_context_path, input_action_path, key_name) -> bool",
           "params": [
@@ -12692,6 +12838,54 @@
           "doc": "X.respawn_player_pawn() -> bool",
           "params": [],
           "returns": "bool"
+        },
+        "send_pie_mouse_button": {
+          "doc": "X.send_pie_mouse_button(button, pressed) -> BridgePIEMouseInputResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "button",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "pressed",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePIEMouseInputResult"
+        },
+        "send_pie_mouse_move": {
+          "doc": "X.send_pie_mouse_move(delta_x, delta_y) -> BridgePIEMouseInputResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "delta_x",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "delta_y",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePIEMouseInputResult"
+        },
+        "send_pie_mouse_wheel": {
+          "doc": "X.send_pie_mouse_wheel(wheel_delta) -> BridgePIEMouseInputResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "wheel_delta",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePIEMouseInputResult"
         },
         "set_actor_time_dilation": {
           "doc": "X.set_actor_time_dilation(actor_name, scale) -> bool",
@@ -28324,6 +28518,36 @@
           ],
           "returns": "bool"
         },
+        "apply_widget_tree_batch": {
+          "doc": "X.apply_widget_tree_batch(widget_blueprint_path, patch_json, compile_after, save_after) -> BridgeWidgetBatchResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "widget_blueprint_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "patch_json",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "compile_after",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "save_after",
+              "type": ""
+            }
+          ],
+          "returns": "BridgeWidgetBatchResult"
+        },
         "click_live_button": {
           "doc": "X.click_live_button(instance_handle, widget_name) -> bool",
           "params": [
@@ -28826,6 +29050,42 @@
             }
           ],
           "returns": "bool"
+        },
+        "render_widget_blueprint_to_png": {
+          "doc": "X.render_widget_blueprint_to_png(widget_blueprint_path, logical_width, logical_height, scale, output_file) -> BridgeWidgetRenderResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "widget_blueprint_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "logical_width",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "logical_height",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "scale",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "output_file",
+              "type": ""
+            }
+          ],
+          "returns": "BridgeWidgetRenderResult"
         },
         "reparent_widget": {
           "doc": "X.reparent_widget(widget_blueprint_path, widget_name, new_parent_name, insert_index) -> bool",
@@ -29364,7 +29624,7 @@
       }
     }
   },
-  "project_path": "G:/UEProjects/GameplayLocomotion/GameplayLocomotion.uproject",
+  "project_path": "E:/WorkSpace/KeyGame/Key.uproject",
   "structs": {
     "BridgeAbilityCooldownInfo": [
       "ability_class_name",
@@ -29372,7 +29632,8 @@
       "cooldown_tags",
       "found",
       "on_cooldown",
-      "time_remaining"
+      "time_remaining",
+      "to_dict"
     ],
     "BridgeAbilityTagRequirements": [
       "ability_class_name",
@@ -29384,9 +29645,11 @@
       "source_blocked_tags",
       "source_required_tags",
       "target_blocked_tags",
-      "target_required_tags"
+      "target_required_tags",
+      "to_dict"
     ],
     "BridgeAbilityTriggerInfo": [
+      "to_dict",
       "trigger_source",
       "trigger_tag"
     ],
@@ -29394,7 +29657,8 @@
       "ability_class_name",
       "active_count",
       "input_id",
-      "level"
+      "level",
+      "to_dict"
     ],
     "BridgeActiveEffectInfo": [
       "duration",
@@ -29402,7 +29666,8 @@
       "effect_class_name",
       "period_seconds",
       "stack_count",
-      "time_remaining"
+      "time_remaining",
+      "to_dict"
     ],
     "BridgeActorAbilitySystemInfo": [
       "active_effect_count",
@@ -29410,12 +29675,14 @@
       "attribute_set_classes",
       "found",
       "granted_abilities",
-      "owned_tags"
+      "owned_tags",
+      "to_dict"
     ],
     "BridgeActorBounds": [
       "box_extent",
       "origin",
-      "sphere_radius"
+      "sphere_radius",
+      "to_dict"
     ],
     "BridgeActorBrief": [
       "class_name",
@@ -29423,7 +29690,8 @@
       "label",
       "location",
       "name",
-      "tags"
+      "tags",
+      "to_dict"
     ],
     "BridgeActorInfo": [
       "attached_to",
@@ -29436,12 +29704,14 @@
       "label",
       "name",
       "tags",
+      "to_dict",
       "transform"
     ],
     "BridgeActorRadiusHit": [
       "class_name",
       "distance",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeActorRenderCost": [
       "actor_path",
@@ -29449,16 +29719,19 @@
       "estimated_triangle_count",
       "material_slot_count",
       "materials",
-      "primitive_component_count"
+      "primitive_component_count",
+      "to_dict"
     ],
     "BridgeAddExpressionResult": [
       "error",
       "guid",
       "resolved_class",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeAllMaterialsAnalysis": [
       "rows",
+      "to_dict",
       "total_material_instances",
       "total_materials"
     ],
@@ -29471,11 +29744,13 @@
       "num_state_machines",
       "parent_class",
       "preview_skeletal_mesh",
-      "target_skeleton"
+      "target_skeleton",
+      "to_dict"
     ],
     "BridgeAnimCurveInfo": [
       "curve_name",
-      "num_keys"
+      "num_keys",
+      "to_dict"
     ],
     "BridgeAnimGraphNodeInfo": [
       "connections",
@@ -29483,18 +29758,21 @@
       "node_guid",
       "node_index",
       "node_title",
-      "node_type"
+      "node_type",
+      "to_dict"
     ],
     "BridgeAnimGraphSummary": [
       "kind",
       "name",
       "num_nodes",
-      "parent_graph_name"
+      "parent_graph_name",
+      "to_dict"
     ],
     "BridgeAnimLayerInfo": [
       "implementing_class",
       "interface_name",
-      "layer_name"
+      "layer_name",
+      "to_dict"
     ],
     "BridgeAnimLayoutResult": [
       "bounds_height",
@@ -29502,17 +29780,20 @@
       "layer_count",
       "nodes_positioned",
       "succeeded",
+      "to_dict",
       "warnings"
     ],
     "BridgeAnimNodeConnection": [
       "source_pin",
       "target_node_index",
-      "target_pin"
+      "target_pin",
+      "to_dict"
     ],
     "BridgeAnimNotifyInfo": [
       "duration",
       "notify_name",
       "notify_type",
+      "to_dict",
       "trigger_time"
     ],
     "BridgeAnimSequenceInfo": [
@@ -29524,21 +29805,25 @@
       "num_frames",
       "play_length",
       "rate_scale",
-      "skeleton_name"
+      "skeleton_name",
+      "to_dict"
     ],
     "BridgeAnimSlotInfo": [
       "graph_name",
       "node_title",
-      "slot_name"
+      "slot_name",
+      "to_dict"
     ],
     "BridgeAnimState": [
       "is_conduit",
       "is_default",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeAnimSyncMarker": [
       "marker_name",
       "time",
+      "to_dict",
       "track_index"
     ],
     "BridgeAnimTransition": [
@@ -29546,6 +29831,7 @@
       "crossfade_duration",
       "from_state",
       "priority_order",
+      "to_dict",
       "to_state"
     ],
     "BridgeAnimationBoneMetric": [
@@ -29554,7 +29840,8 @@
       "foot_bone",
       "maximum_angular_delta_degrees",
       "maximum_horizontal_speed",
-      "minimum_relative_height"
+      "minimum_relative_height",
+      "to_dict"
     ],
     "BridgeAnimationQualityReport": [
       "animation_path",
@@ -29567,7 +29854,8 @@
       "maximum_root_speed",
       "minimum_foot_height",
       "samples",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeAssetInfo": [
       "asset_name",
@@ -29576,27 +29864,32 @@
       "found",
       "is_redirector",
       "package_name",
-      "tags"
+      "tags",
+      "to_dict"
     ],
     "BridgeAssetTag": [
       "key",
+      "to_dict",
       "value"
     ],
     "BridgeAttributeInfo": [
       "base_value",
       "name",
+      "to_dict",
       "type"
     ],
     "BridgeAttributeSetInfo": [
       "attributes",
       "name",
-      "parent_class_name"
+      "parent_class_name",
+      "to_dict"
     ],
     "BridgeAttributeValue": [
       "attribute_name",
       "base_value",
       "current_value",
-      "found"
+      "found",
+      "to_dict"
     ],
     "BridgeAutoHitchEntry": [
       "draw_calls",
@@ -29608,6 +29901,7 @@
       "render_thread_ms",
       "timestamp_seconds",
       "timestamp_utc",
+      "to_dict",
       "total_ms",
       "used_physical_mb"
     ],
@@ -29616,34 +29910,40 @@
       "entries_buffered",
       "max_entries",
       "started_at_utc",
-      "threshold_ms"
+      "threshold_ms",
+      "to_dict"
     ],
     "BridgeBlendProfileEntry": [
       "blend_scale",
-      "bone_name"
+      "bone_name",
+      "to_dict"
     ],
     "BridgeBlendProfileInfo": [
       "mode",
       "name",
-      "num_entries"
+      "num_entries",
+      "to_dict"
     ],
     "BridgeBlendSpaceAxis": [
       "grid_divisions",
       "max",
       "min",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeBlendSpaceInfo": [
       "axes",
       "name",
       "num_axes",
       "samples",
-      "skeleton_name"
+      "skeleton_name",
+      "to_dict"
     ],
     "BridgeBlendSpaceSample": [
       "animation_name",
       "rate_scale",
-      "sample_value"
+      "sample_value",
+      "to_dict"
     ],
     "BridgeBlueprintOverview": [
       "blueprint_name",
@@ -29654,6 +29954,7 @@
       "graph_names",
       "interfaces",
       "parent_class",
+      "to_dict",
       "variables"
     ],
     "BridgeBlueprintSummary": [
@@ -29674,6 +29975,7 @@
       "public_functions",
       "replicated_variable_count",
       "timeline_count",
+      "to_dict",
       "total_node_count",
       "variable_categories",
       "variable_count"
@@ -29682,7 +29984,8 @@
       "bone_index",
       "bone_name",
       "parent_index",
-      "parent_name"
+      "parent_name",
+      "to_dict"
     ],
     "BridgeBreakpointHit": [
       "blueprint_path",
@@ -29693,12 +29996,14 @@
       "node_guid",
       "node_title",
       "self_path",
+      "to_dict",
       "values"
     ],
     "BridgeBreakpointHitValue": [
       "kind",
       "name",
       "owner_class",
+      "to_dict",
       "type",
       "value"
     ],
@@ -29706,20 +30011,23 @@
       "enabled",
       "graph_name",
       "node_guid",
-      "node_title"
+      "node_title",
+      "to_dict"
     ],
     "BridgeCHTColumn": [
       "binding_path",
       "disabled",
       "display_name",
       "is_output",
-      "kind"
+      "kind",
+      "to_dict"
     ],
     "BridgeCHTEvaluation": [
       "matched_row",
       "result_kind",
       "result_path",
       "succeeded",
+      "to_dict",
       "used_fallback"
     ],
     "BridgeCHTInfo": [
@@ -29729,20 +30037,24 @@
       "nested_chooser_count",
       "output_class_path",
       "result_type",
-      "row_count"
+      "row_count",
+      "to_dict"
     ],
     "BridgeCHTRow": [
       "disabled",
-      "result"
+      "result",
+      "to_dict"
     ],
     "BridgeCHTRowResult": [
       "kind",
-      "result_path"
+      "result_path",
+      "to_dict"
     ],
     "BridgeCallEdge": [
       "target_class",
       "target_kind",
-      "target_name"
+      "target_name",
+      "to_dict"
     ],
     "BridgeCallLogEntry": [
       "command",
@@ -29754,6 +30066,7 @@
       "request_id",
       "script_preview",
       "success",
+      "to_dict",
       "total_duration_ms",
       "unix_seconds_utc"
     ],
@@ -29765,6 +30078,7 @@
       "min_duration_ms",
       "p95_duration_ms",
       "success_count",
+      "to_dict",
       "total_calls",
       "total_dropped"
     ],
@@ -29772,6 +30086,7 @@
       "blueprint_path",
       "child_value",
       "parent_value",
+      "to_dict",
       "variable_name"
     ],
     "BridgeChannelCaptureResult": [
@@ -29784,41 +30099,48 @@
       "format",
       "height",
       "success",
+      "to_dict",
       "width"
     ],
     "BridgeClassInfo": [
       "class_name",
       "class_path",
-      "is_native"
+      "is_native",
+      "to_dict"
     ],
     "BridgeCompileMessage": [
       "message",
       "node_guid",
-      "severity"
+      "severity",
+      "to_dict"
     ],
     "BridgeCompileResult": [
       "error_message",
       "path",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeComponentInfo": [
       "component_class",
       "is_inherited",
       "is_root",
       "name",
-      "parent_name"
+      "parent_name",
+      "to_dict"
     ],
     "BridgeComponentSummary": [
       "component_class",
       "name",
-      "parent_name"
+      "parent_name",
+      "to_dict"
     ],
     "BridgeControlRigEvaluationResult": [
       "bones",
       "controls",
       "error",
       "event_name",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeControlRigInfo": [
       "asset_path",
@@ -29832,12 +30154,14 @@
       "modular_rig",
       "node_count",
       "null_count",
-      "preview_skeletal_mesh_path"
+      "preview_skeletal_mesh_path",
+      "to_dict"
     ],
     "BridgeCreateAssetResult": [
       "error",
       "path",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeCurveInfo": [
       "channel_names",
@@ -29845,13 +30169,15 @@
       "name",
       "num_keys_per_channel",
       "post_infinity_extrap",
-      "pre_infinity_extrap"
+      "pre_infinity_extrap",
+      "to_dict"
     ],
     "BridgeCurveTableInfo": [
       "curve_table_mode",
       "name",
       "num_keys_per_row",
-      "row_names"
+      "row_names",
+      "to_dict"
     ],
     "BridgeDataAssetCreateResult": [
       "asset_path",
@@ -29860,29 +30186,34 @@
       "error",
       "package_dirty",
       "saved",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeDataTableColumn": [
       "inner_type_name",
       "name",
+      "to_dict",
       "type_name"
     ],
     "BridgeDataTableImportResult": [
       "asset_path",
       "errors",
       "rows_imported",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeDataTableInfo": [
       "column_names",
       "name",
       "num_rows",
       "row_struct_name",
-      "rows"
+      "rows",
+      "to_dict"
     ],
     "BridgeDataTableRow": [
       "fields",
-      "row_name"
+      "row_name",
+      "to_dict"
     ],
     "BridgeDebugPrintSite": [
       "blueprint_path",
@@ -29892,14 +30223,16 @@
       "has_connected_input",
       "node_guid",
       "node_title",
-      "string_literal"
+      "string_literal",
+      "to_dict"
     ],
     "BridgeEditorFocusState": [
       "blueprint_path",
       "focused_graph_name",
       "focused_graph_type",
       "open_blueprint_paths",
-      "selected_nodes"
+      "selected_nodes",
+      "to_dict"
     ],
     "BridgeEditorState": [
       "current_level_path",
@@ -29909,25 +30242,30 @@
       "num_content_browser_selection",
       "num_opened_assets",
       "num_selected_actors",
-      "project_name"
+      "project_name",
+      "to_dict"
     ],
     "BridgeEventDispatcherInfo": [
       "name",
-      "params"
+      "params",
+      "to_dict"
     ],
     "BridgeExecConnection": [
       "pin_name",
-      "target_step_index"
+      "target_step_index",
+      "to_dict"
     ],
     "BridgeExecStep": [
       "detail",
       "exec_outputs",
       "node_title",
       "node_type",
-      "step_index"
+      "step_index",
+      "to_dict"
     ],
     "BridgeExpressionPropSet": [
       "name",
+      "to_dict",
       "value"
     ],
     "BridgeFrameTiming": [
@@ -29939,7 +30277,8 @@
       "gpu_ms",
       "render_thread_ms",
       "rhi_ms",
-      "smoothed"
+      "smoothed",
+      "to_dict"
     ],
     "BridgeFunctionInfo": [
       "access",
@@ -29949,7 +30288,8 @@
       "is_static",
       "kind",
       "name",
-      "params"
+      "params",
+      "to_dict"
     ],
     "BridgeFunctionParam": [
       "default_value",
@@ -29957,6 +30297,7 @@
       "is_output",
       "is_reference",
       "name",
+      "to_dict",
       "type"
     ],
     "BridgeFunctionSemantics": [
@@ -29976,6 +30317,7 @@
       "params",
       "reads_variables",
       "spawns_classes",
+      "to_dict",
       "writes_variables"
     ],
     "BridgeFunctionSignature": [
@@ -29992,22 +30334,26 @@
       "owning_class",
       "owning_class_path",
       "parameters",
+      "to_dict",
       "tooltip"
     ],
     "BridgeFunctionSummary": [
       "kind",
       "name",
-      "signature"
+      "signature",
+      "to_dict"
     ],
     "BridgeGEComponentInfo": [
       "class_name",
-      "tags"
+      "tags",
+      "to_dict"
     ],
     "BridgeGEModifierInfo": [
       "attribute",
       "magnitude",
       "magnitude_source",
-      "mod_op"
+      "mod_op",
+      "to_dict"
     ],
     "BridgeGameplayAbilityInfo": [
       "ability_tags",
@@ -30016,7 +30362,8 @@
       "instancing_policy",
       "name",
       "net_execution_policy",
-      "parent_class_name"
+      "parent_class_name",
+      "to_dict"
     ],
     "BridgeGameplayEffectInfo": [
       "components",
@@ -30027,7 +30374,8 @@
       "parent_class_name",
       "period_seconds",
       "stack_limit_count",
-      "stacking_type"
+      "stacking_type",
+      "to_dict"
     ],
     "BridgeGlobalReference": [
       "blueprint_path",
@@ -30035,55 +30383,64 @@
       "graph_type",
       "kind",
       "node_guid",
-      "node_title"
+      "node_title",
+      "to_dict"
     ],
     "BridgeGpuPassTiming": [
       "average_ms",
       "gpu_index",
       "max_ms",
       "min_ms",
-      "pass_name"
+      "pass_name",
+      "to_dict"
     ],
     "BridgeGpuPassTimings": [
       "available",
       "diagnostic",
       "pass_count",
       "passes",
-      "sum_average_ms"
+      "sum_average_ms",
+      "to_dict"
     ],
     "BridgeGrantedAbilityInfo": [
       "ability_class_name",
       "input_id",
       "is_active",
-      "level"
+      "level",
+      "to_dict"
     ],
     "BridgeGraphDiff": [
       "added_nodes",
       "added_wires",
       "removed_nodes",
-      "removed_wires"
+      "removed_wires",
+      "to_dict"
     ],
     "BridgeGraphDiffNode": [
       "node_class",
       "node_guid",
-      "title"
+      "title",
+      "to_dict"
     ],
     "BridgeGraphDiffWire": [
       "dst_node_guid",
       "dst_pin_name",
       "src_node_guid",
-      "src_pin_name"
+      "src_pin_name",
+      "to_dict"
     ],
     "BridgeGraphInfo": [
       "graph_type",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeGraphOpResult": [
       "index",
       "message",
       "new_node_guid",
       "op",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeHandlerDetail": [
       "created_at",
@@ -30091,7 +30448,8 @@
       "remaining_calls",
       "script",
       "summary",
-      "throttle_ms"
+      "throttle_ms",
+      "to_dict"
     ],
     "BridgeHandlerStats": [
       "calls",
@@ -30099,6 +30457,7 @@
       "last_error",
       "last_fire_time_seconds",
       "max_microseconds",
+      "to_dict",
       "total_microseconds"
     ],
     "BridgeHandlerSummary": [
@@ -30112,12 +30471,14 @@
       "subject_path",
       "tags",
       "task_name",
+      "to_dict",
       "trigger_summary"
     ],
     "BridgeHistogramBucket": [
       "count",
       "lower_ms",
       "percent",
+      "to_dict",
       "upper_ms"
     ],
     "BridgeHitchEntry": [
@@ -30126,6 +30487,7 @@
       "gpu_ms",
       "render_thread_ms",
       "timestamp_seconds",
+      "to_dict",
       "total_ms"
     ],
     "BridgeIKChainInfo": [
@@ -30134,6 +30496,7 @@
       "goal_name",
       "name",
       "start_bone",
+      "to_dict",
       "valid"
     ],
     "BridgeIKChainMappingInfo": [
@@ -30141,7 +30504,8 @@
       "op_name",
       "settings_at_default",
       "source_chain_name",
-      "target_chain_name"
+      "target_chain_name",
+      "to_dict"
     ],
     "BridgeIKGoalInfo": [
       "bone_name",
@@ -30150,7 +30514,8 @@
       "initial_transform",
       "name",
       "position_alpha",
-      "rotation_alpha"
+      "rotation_alpha",
+      "to_dict"
     ],
     "BridgeIKRetargetOpInfo": [
       "display_name",
@@ -30160,6 +30525,7 @@
       "name",
       "parent_op_name",
       "target_ik_rig_path",
+      "to_dict",
       "type_path"
     ],
     "BridgeIKRetargetPoseInfo": [
@@ -30167,7 +30533,8 @@
       "current",
       "name",
       "root_translation_offset",
-      "side"
+      "side",
+      "to_dict"
     ],
     "BridgeIKRetargeterInfo": [
       "asset_path",
@@ -30183,6 +30550,7 @@
       "target_ik_rig_path",
       "target_pose_count",
       "target_preview_mesh_path",
+      "to_dict",
       "unmapped_chain_count"
     ],
     "BridgeIKRigInfo": [
@@ -30194,7 +30562,8 @@
       "preview_skeletal_mesh_path",
       "retarget_root",
       "skeleton_path",
-      "solver_count"
+      "solver_count",
+      "to_dict"
     ],
     "BridgeIKSolverInfo": [
       "bones_with_settings",
@@ -30204,6 +30573,7 @@
       "goals",
       "index",
       "start_bone",
+      "to_dict",
       "type_path"
     ],
     "BridgeIMCMapping": [
@@ -30211,49 +30581,57 @@
       "action_path",
       "key_name",
       "modifier_classes",
+      "to_dict",
       "trigger_classes"
     ],
     "BridgeInputActionState": [
       "elapsed_processed_time",
       "elapsed_triggered_time",
       "has_state",
+      "to_dict",
       "trigger_event",
       "value"
     ],
     "BridgeInputBindingIssue": [
       "asset_path",
       "detail",
-      "kind"
+      "kind",
+      "to_dict"
     ],
     "BridgeInputComponentInstance": [
       "class_name",
       "class_path",
-      "params_json"
+      "params_json",
+      "to_dict"
     ],
     "BridgeInputReference": [
       "asset_path",
       "detail",
       "graph_name",
       "kind",
-      "node_guid"
+      "node_guid",
+      "to_dict"
     ],
     "BridgeInsightsLaunchResult": [
       "error",
       "insights_exe_path",
       "process_id",
       "success",
+      "to_dict",
       "trace_path"
     ],
     "BridgeInterfaceInfo": [
       "functions",
       "interface_name",
       "interface_path",
-      "is_blueprint_implemented"
+      "is_blueprint_implemented",
+      "to_dict"
     ],
     "BridgeKeyConflict": [
       "action_paths",
       "key_name",
-      "mapping_context_path"
+      "mapping_context_path",
+      "to_dict"
     ],
     "BridgeLayoutResult": [
       "bounds_height",
@@ -30261,6 +30639,7 @@
       "layer_count",
       "nodes_positioned",
       "succeeded",
+      "to_dict",
       "warnings"
     ],
     "BridgeLegacyActionMapping": [
@@ -30269,24 +30648,28 @@
       "ctrl",
       "key_name",
       "mapping_name",
-      "shift"
+      "shift",
+      "to_dict"
     ],
     "BridgeLegacyAxisMapping": [
       "key_name",
       "mapping_name",
-      "scale"
+      "scale",
+      "to_dict"
     ],
     "BridgeLevelComponentInfo": [
       "attach_parent",
       "class_name",
       "name",
-      "relative_transform"
+      "relative_transform",
+      "to_dict"
     ],
     "BridgeLevelSummary": [
       "level_name",
       "level_path",
       "num_actors",
       "num_streaming_levels",
+      "to_dict",
       "world_partition",
       "world_type"
     ],
@@ -30297,12 +30680,14 @@
       "message",
       "node_guid",
       "severity",
+      "to_dict",
       "variable_name"
     ],
     "BridgeLiveCodingResult": [
       "completed",
       "error",
       "status",
+      "to_dict",
       "triggered"
     ],
     "BridgeLiveWidgetInfo": [
@@ -30314,6 +30699,7 @@
       "name",
       "parent_name",
       "render_opacity",
+      "to_dict",
       "visibility",
       "widget_class"
     ],
@@ -30323,6 +30709,7 @@
       "engine_version",
       "lumen_gi_enabled",
       "lumen_reflections_enabled",
+      "to_dict",
       "visualization_modes"
     ],
     "BridgeMIParamOutcome": [
@@ -30332,30 +30719,35 @@
       "index",
       "name",
       "status",
+      "to_dict",
       "type"
     ],
     "BridgeMIParamResult": [
       "applied",
       "outcomes",
       "skipped",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeMIParamSet": [
       "association",
       "index",
       "name",
+      "to_dict",
       "type",
       "value"
     ],
     "BridgeMPCScalarParam": [
       "default_value",
       "id",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeMPCVectorParam": [
       "default_value",
       "id",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeMVVMBindingInfo": [
       "compile",
@@ -30365,6 +30757,7 @@
       "id",
       "mode",
       "source_path",
+      "to_dict",
       "warnings"
     ],
     "BridgeMVVMViewModelInfo": [
@@ -30374,11 +30767,13 @@
       "creation_type",
       "id",
       "name",
-      "optional"
+      "optional",
+      "to_dict"
     ],
     "BridgeMappingContextEntry": [
       "mapping_context_path",
-      "priority"
+      "priority",
+      "to_dict"
     ],
     "BridgeMaterialAnalysis": [
       "compile_errors",
@@ -30392,7 +30787,8 @@
       "sampler_budget",
       "sampler_count",
       "shader_stats_ready",
-      "shading_models"
+      "shading_models",
+      "to_dict"
     ],
     "BridgeMaterialAutoFixResult": [
       "findings_fixed",
@@ -30401,7 +30797,8 @@
       "nodes_removed",
       "properties_changed",
       "skipped_fixes",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeMaterialFinding": [
       "detail",
@@ -30409,7 +30806,8 @@
       "expression_guid",
       "message",
       "rule_id",
-      "severity"
+      "severity",
+      "to_dict"
     ],
     "BridgeMaterialFunctionInfo": [
       "description",
@@ -30420,7 +30818,8 @@
       "name",
       "num_expressions",
       "outputs",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgeMaterialFunctionPort": [
       "default_value",
@@ -30428,6 +30827,7 @@
       "name",
       "port_type",
       "sort_priority",
+      "to_dict",
       "use_preview_value_as_default"
     ],
     "BridgeMaterialFunctionSummary": [
@@ -30435,7 +30835,8 @@
       "expose_to_library",
       "library_category",
       "name",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgeMaterialGraph": [
       "completeness_scope",
@@ -30447,6 +30848,7 @@
       "opaque_dependencies",
       "output_connections",
       "path",
+      "to_dict",
       "unexpanded_composites"
     ],
     "BridgeMaterialGraphConnection": [
@@ -30457,7 +30859,8 @@
       "edge_kind",
       "src_guid",
       "src_output_index",
-      "src_output_name"
+      "src_output_name",
+      "to_dict"
     ],
     "BridgeMaterialGraphNode": [
       "caption",
@@ -30468,6 +30871,7 @@
       "key_properties",
       "output_names",
       "parent_subgraph_guid",
+      "to_dict",
       "x",
       "y"
     ],
@@ -30482,6 +30886,7 @@
       "src_output",
       "src_ref",
       "text",
+      "to_dict",
       "value",
       "width",
       "x",
@@ -30502,7 +30907,8 @@
       "preflight_only",
       "preflight_passed",
       "shader_map_ready",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeMaterialInfo": [
       "base_path",
@@ -30520,6 +30926,7 @@
       "static_switch_parameters",
       "subsurface_profile_path",
       "texture_parameters",
+      "to_dict",
       "two_sided",
       "usage_flags",
       "use_material_attributes",
@@ -30528,19 +30935,22 @@
     "BridgeMaterialInstanceChain": [
       "found",
       "layers",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgeMaterialInstanceInfo": [
       "name",
       "parameters",
       "parent_name",
-      "parent_path"
+      "parent_path",
+      "to_dict"
     ],
     "BridgeMaterialInstanceLayer": [
       "is_base_material",
       "name",
       "override_parameters",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgeMaterialLayerEntry": [
       "blend_asset_path",
@@ -30551,19 +30961,22 @@
       "link_state",
       "name",
       "restrict_to_blend_relatives",
-      "restrict_to_layer_relatives"
+      "restrict_to_layer_relatives",
+      "to_dict"
     ],
     "BridgeMaterialLayerStack": [
       "error",
       "found",
       "has_layers",
-      "layers"
+      "layers",
+      "to_dict"
     ],
     "BridgeMaterialLayerStackOpResult": [
       "changed",
       "error",
       "layers_applied",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeMaterialParam": [
       "association",
@@ -30571,12 +30984,14 @@
       "name",
       "override",
       "param_type",
+      "to_dict",
       "value"
     ],
     "BridgeMaterialParamDefault": [
       "guid",
       "name",
       "param_type",
+      "to_dict",
       "value"
     ],
     "BridgeMaterialParameterCollectionInfo": [
@@ -30584,6 +30999,7 @@
       "name",
       "path",
       "scalar_parameters",
+      "to_dict",
       "vector_parameters"
     ],
     "BridgeMaterialPerfRow": [
@@ -30598,6 +31014,7 @@
       "static_switch_count",
       "texture_parameter_count",
       "texture_sample_count",
+      "to_dict",
       "two_sided",
       "used_with_skeletal_mesh",
       "used_with_static_lighting",
@@ -30607,13 +31024,15 @@
       "material_path",
       "primitive_count",
       "sample_actor_paths",
+      "to_dict",
       "total_triangles"
     ],
     "BridgeMaterialShaderStat": [
       "extra_statistics",
       "instruction_count",
       "shader_description",
-      "shader_type"
+      "shader_type",
+      "to_dict"
     ],
     "BridgeMaterialStats": [
       "compile_errors",
@@ -30623,6 +31042,7 @@
       "quality_level",
       "shader_map_ready",
       "shaders",
+      "to_dict",
       "virtual_texture_stack_count"
     ],
     "BridgeMemoryStats": [
@@ -30630,6 +31050,7 @@
       "available_virtual_mb",
       "peak_used_physical_mb",
       "peak_used_virtual_mb",
+      "to_dict",
       "total_physical_mb",
       "used_physical_mb",
       "used_virtual_mb"
@@ -30640,18 +31061,21 @@
       "has_vertex_colors",
       "num_triangles",
       "num_uv_layers",
-      "num_vertices"
+      "num_vertices",
+      "to_dict"
     ],
     "BridgeMeshLODStats": [
       "lod_index",
       "material_indices",
+      "to_dict",
       "triangle_count",
       "vertex_count"
     ],
     "BridgeMeshMaterialAssignment": [
       "material_asset_path",
       "material_index",
-      "slot_name"
+      "slot_name",
+      "to_dict"
     ],
     "BridgeMeshMaterialEditResult": [
       "changed_count",
@@ -30661,13 +31085,15 @@
       "package_dirty",
       "saved",
       "slots",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeMeshMaterialSlot": [
       "imported_slot_name",
       "material_asset_path",
       "material_index",
-      "slot_name"
+      "slot_name",
+      "to_dict"
     ],
     "BridgeMontageInfo": [
       "blend_in_time",
@@ -30678,12 +31104,14 @@
       "play_length",
       "sections",
       "skeleton_name",
-      "slot_name"
+      "slot_name",
+      "to_dict"
     ],
     "BridgeMontageSectionInfo": [
       "next_section_name",
       "section_name",
-      "start_time"
+      "start_time",
+      "to_dict"
     ],
     "BridgeMontageSlotSegment": [
       "anim_end_time",
@@ -30692,12 +31120,14 @@
       "anim_start_time",
       "looping_count",
       "slot_name",
-      "start_pos"
+      "start_pos",
+      "to_dict"
     ],
     "BridgeMotionWarpingNotifyInfo": [
       "end_time",
       "modifier_class",
       "start_time",
+      "to_dict",
       "warp_target_name"
     ],
     "BridgeNaniteStats": [
@@ -30706,7 +31136,8 @@
       "is_safe_for_rendering",
       "max_hierarchy_levels",
       "max_streaming_pages",
-      "nanite_static_mesh_components"
+      "nanite_static_mesh_components",
+      "to_dict"
     ],
     "BridgeNiagaraAuditResult": [
       "emitter_count",
@@ -30716,6 +31147,7 @@
       "module_count",
       "passed",
       "renderer_count",
+      "to_dict",
       "translucent_renderer_count",
       "warning_count"
     ],
@@ -30726,7 +31158,8 @@
       "pin_id",
       "script_usage",
       "severity",
-      "short_description"
+      "short_description",
+      "to_dict"
     ],
     "BridgeNiagaraCompileResult": [
       "error",
@@ -30734,6 +31167,7 @@
       "messages",
       "ready_to_run",
       "success",
+      "to_dict",
       "valid",
       "warning_count"
     ],
@@ -30749,14 +31183,16 @@
       "random_seed",
       "renderer_count",
       "sim_target",
-      "source_asset_path"
+      "source_asset_path",
+      "to_dict"
     ],
     "BridgeNiagaraEmitterRuntimeInfo": [
       "bytes_used",
       "cpu_time_ms",
       "execution_state",
       "name",
-      "particle_count"
+      "particle_count",
+      "to_dict"
     ],
     "BridgeNiagaraEmitterSpec": [
       "deterministic",
@@ -30769,6 +31205,7 @@
       "renderers",
       "sim_target",
       "template_path",
+      "to_dict",
       "use_fixed_bounds"
     ],
     "BridgeNiagaraInputValue": [
@@ -30776,6 +31213,7 @@
       "name",
       "properties",
       "source_path",
+      "to_dict",
       "type",
       "value"
     ],
@@ -30790,6 +31228,7 @@
       "input_count",
       "name",
       "script_path",
+      "to_dict",
       "usage",
       "usage_id",
       "version_id"
@@ -30800,6 +31239,7 @@
       "module_id",
       "name",
       "static",
+      "to_dict",
       "type",
       "value",
       "variable_id"
@@ -30810,6 +31250,7 @@
       "inputs",
       "name",
       "script_path",
+      "to_dict",
       "usage"
     ],
     "BridgeNiagaraOperationResult": [
@@ -30817,12 +31258,14 @@
       "id",
       "message",
       "success",
+      "to_dict",
       "warnings"
     ],
     "BridgeNiagaraParameterInfo": [
       "data_interface",
       "name",
       "object",
+      "to_dict",
       "type",
       "user_parameter",
       "value"
@@ -30830,6 +31273,7 @@
     "BridgeNiagaraParameterSpec": [
       "default_value",
       "name",
+      "to_dict",
       "type"
     ],
     "BridgeNiagaraPreviewInfo": [
@@ -30839,6 +31283,7 @@
       "emitters",
       "handle",
       "system_path",
+      "to_dict",
       "total_bytes_used",
       "total_particle_count",
       "transform"
@@ -30847,11 +31292,13 @@
       "category",
       "editable",
       "name",
+      "to_dict",
       "type",
       "value"
     ],
     "BridgeNiagaraPropertyValue": [
       "name",
+      "to_dict",
       "value"
     ],
     "BridgeNiagaraRendererInfo": [
@@ -30862,6 +31309,7 @@
       "material_path",
       "material_paths",
       "mesh_paths",
+      "to_dict",
       "type"
     ],
     "BridgeNiagaraRendererSpec": [
@@ -30871,6 +31319,7 @@
       "mesh_path",
       "name",
       "properties",
+      "to_dict",
       "type"
     ],
     "BridgeNiagaraScriptInfo": [
@@ -30884,6 +31333,7 @@
       "major_version",
       "minor_version",
       "name",
+      "to_dict",
       "usage"
     ],
     "BridgeNiagaraSystemInfo": [
@@ -30896,6 +31346,7 @@
       "module_count",
       "ready_to_run",
       "renderer_count",
+      "to_dict",
       "user_parameter_count",
       "valid",
       "warmup_tick_count",
@@ -30907,6 +31358,7 @@
       "emitters",
       "fixed_bounds",
       "template_path",
+      "to_dict",
       "use_fixed_bounds",
       "user_parameters",
       "warmup_tick_delta",
@@ -30918,14 +31370,16 @@
       "category",
       "description",
       "name",
-      "tags"
+      "tags",
+      "to_dict"
     ],
     "BridgeNodeCoverageEntry": [
       "graph_name",
       "hit_count",
       "last_hit_time",
       "node_guid",
-      "node_title"
+      "node_title",
+      "to_dict"
     ],
     "BridgeNodeDescription": [
       "comment",
@@ -30947,6 +31401,7 @@
       "target_class",
       "target_name",
       "title",
+      "to_dict",
       "variable_name",
       "variable_scope",
       "variable_type",
@@ -30958,6 +31413,7 @@
       "node_type",
       "target_class",
       "title",
+      "to_dict",
       "variable_name"
     ],
     "BridgeNodeLayout": [
@@ -30974,6 +31430,7 @@
       "size_is_authoritative",
       "stored_height",
       "stored_width",
+      "to_dict",
       "top_left",
       "top_right"
     ],
@@ -30982,7 +31439,8 @@
       "graph_name",
       "graph_type",
       "node_title",
-      "node_type"
+      "node_type",
+      "to_dict"
     ],
     "BridgeNodeSizeEstimate": [
       "height",
@@ -30991,19 +31449,22 @@
       "notes",
       "output_pin_count",
       "resolved",
+      "to_dict",
       "width"
     ],
     "BridgeOpenedAsset": [
       "class_name",
       "is_dirty",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgePCGComponentEntry": [
       "actor_label",
       "component_name",
       "generated",
       "generating",
-      "graph_path"
+      "graph_path",
+      "to_dict"
     ],
     "BridgePCGComponentState": [
       "dirty",
@@ -31011,21 +31472,51 @@
       "generated_bounds",
       "generating",
       "graph_path",
-      "last_generation_iso"
+      "last_generation_iso",
+      "to_dict"
     ],
     "BridgePCGOverrideEntry": [
       "name",
+      "to_dict",
       "type_str",
       "value_str"
     ],
     "BridgePCGWaitResult": [
       "elapsed_ms",
       "note",
-      "success"
+      "success",
+      "to_dict"
+    ],
+    "BridgePIEMouseInputResult": [
+      "diagnostic_code",
+      "dispatch_frame",
+      "handled",
+      "message",
+      "operation",
+      "pressed_buttons",
+      "success",
+      "to_dict"
+    ],
+    "BridgePIEMouseInputState": [
+      "diagnostic_code",
+      "has_player_input",
+      "input_device_id",
+      "message",
+      "pawn_input_enabled",
+      "pending_click_release_buttons",
+      "pie_active",
+      "player_controller_input_enabled",
+      "player_controller_name",
+      "player_input_pressed_buttons",
+      "ready",
+      "to_dict",
+      "tracked_pressed_buttons",
+      "viewport_input_ignored"
     ],
     "BridgePSDAddResult": [
       "error",
-      "index"
+      "index",
+      "to_dict"
     ],
     "BridgePSDAnimEntry": [
       "asset_path",
@@ -31040,7 +31531,8 @@
       "kind",
       "mirror_option",
       "sampling_range_max",
-      "sampling_range_min"
+      "sampling_range_min",
+      "to_dict"
     ],
     "BridgePSDInfo": [
       "base_cost_bias",
@@ -31055,13 +31547,15 @@
       "number_of_principal_components",
       "pose_search_mode",
       "schema_path",
-      "tags"
+      "tags",
+      "to_dict"
     ],
     "BridgePSSChannel": [
       "bone_name",
       "kind",
       "sample_time_offset",
       "sub_channel_count",
+      "to_dict",
       "weight"
     ],
     "BridgePSSCrashingLegsChannelResult": [
@@ -31069,7 +31563,8 @@
       "channel_index",
       "created",
       "error",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgePSSInfo": [
       "add_data_padding",
@@ -31083,17 +31578,20 @@
       "sample_rate",
       "schema_cardinality",
       "skeletons",
+      "to_dict",
       "total_channel_weight"
     ],
     "BridgePSSSkeleton": [
       "mirror_data_table_path",
       "role",
-      "skeleton_path"
+      "skeleton_path",
+      "to_dict"
     ],
     "BridgePerThreadHotScopes": [
       "group_name",
       "thread_id",
       "thread_name",
+      "to_dict",
       "top_scopes",
       "total_cpu_ms"
     ],
@@ -31106,6 +31604,7 @@
       "peak_total_allocated_bytes",
       "success",
       "tags",
+      "to_dict",
       "total_alloc_events",
       "total_free_events",
       "trace_path"
@@ -31114,13 +31613,15 @@
       "full_path",
       "id",
       "name",
-      "parent_id"
+      "parent_id",
+      "to_dict"
     ],
     "BridgePerfBreakdownRow": [
       "count",
       "key",
       "level_name",
       "sample_paths",
+      "to_dict",
       "total_bytes"
     ],
     "BridgePerfCookRow": [
@@ -31130,6 +31631,7 @@
       "load_time_ms",
       "package_name",
       "save_time_ms",
+      "to_dict",
       "total_cook_time_ms"
     ],
     "BridgePerfCookSummary": [
@@ -31139,6 +31641,7 @@
       "package_count",
       "packages",
       "success",
+      "to_dict",
       "total_cook_time_seconds",
       "trace_path"
     ],
@@ -31153,11 +31656,13 @@
       "name",
       "reset_every_frame",
       "sample_count",
-      "sum_value"
+      "sum_value",
+      "to_dict"
     ],
     "BridgePerfHotScope": [
       "call_count",
       "name",
+      "to_dict",
       "total_ms"
     ],
     "BridgePerfLoadTimeRow": [
@@ -31168,6 +31673,7 @@
       "main_thread_ms",
       "package_name",
       "serialized_size_bytes",
+      "to_dict",
       "total_loading_ms"
     ],
     "BridgePerfNetConnection": [
@@ -31177,14 +31683,16 @@
       "incoming_packet_count",
       "name",
       "outgoing_bytes",
-      "outgoing_packet_count"
+      "outgoing_packet_count",
+      "to_dict"
     ],
     "BridgePerfNetGameInstance": [
       "connections",
       "instance_name",
       "is_server",
       "is_using_iris_replication",
-      "object_count"
+      "object_count",
+      "to_dict"
     ],
     "BridgePerfNetSummary": [
       "error",
@@ -31193,6 +31701,7 @@
       "has_events",
       "net_trace_version",
       "success",
+      "to_dict",
       "trace_path"
     ],
     "BridgePerfSamplingState": [
@@ -31201,7 +31710,8 @@
       "max_samples",
       "period_ms",
       "samples_collected",
-      "started_at_utc"
+      "started_at_utc",
+      "to_dict"
     ],
     "BridgePerfSnapshot": [
       "capture_time_utc",
@@ -31209,6 +31719,7 @@
       "memory",
       "render",
       "timing",
+      "to_dict",
       "u_objects",
       "was_in_pie"
     ],
@@ -31229,7 +31740,8 @@
       "delta_used_physical_mb",
       "delta_used_virtual_mb",
       "regressions",
-      "significant_regression"
+      "significant_regression",
+      "to_dict"
     ],
     "BridgePerfTraceSummary": [
       "app_name",
@@ -31249,6 +31761,7 @@
       "platform",
       "project_name",
       "success",
+      "to_dict",
       "total_duration_seconds",
       "trace_path"
     ],
@@ -31257,7 +31770,8 @@
       "source_node_index",
       "source_pin_name",
       "target_node_index",
-      "target_pin_name"
+      "target_pin_name",
+      "to_dict"
     ],
     "BridgePinInfo": [
       "category",
@@ -31284,6 +31798,7 @@
       "name",
       "sub_category",
       "sub_category_object_path",
+      "to_dict",
       "type"
     ],
     "BridgePinLayout": [
@@ -31294,10 +31809,12 @@
       "is_hidden",
       "local_offset",
       "name",
-      "position"
+      "position",
+      "to_dict"
     ],
     "BridgePostProcessBlendable": [
       "material_path",
+      "to_dict",
       "weight"
     ],
     "BridgePostProcessVolumeInfo": [
@@ -31307,6 +31824,7 @@
       "blendables",
       "enabled",
       "priority",
+      "to_dict",
       "unbound"
     ],
     "BridgePropertyInfo": [
@@ -31315,12 +31833,14 @@
       "is_component",
       "name",
       "read_only",
+      "to_dict",
       "transient",
       "type_name"
     ],
     "BridgePropertyValue": [
       "category",
       "name",
+      "to_dict",
       "type",
       "value"
     ],
@@ -31329,24 +31849,28 @@
       "graph_type",
       "kind",
       "node_guid",
-      "node_title"
+      "node_title",
+      "to_dict"
     ],
     "BridgeRenameReport": [
       "message",
       "success",
+      "to_dict",
       "updated_blueprints",
       "updated_node_count"
     ],
     "BridgeRenderCounters": [
       "draw_calls",
       "num_gpus",
-      "primitives_drawn"
+      "primitives_drawn",
+      "to_dict"
     ],
     "BridgeRenderTargetEntry": [
       "bytes",
       "depth",
       "height",
       "path",
+      "to_dict",
       "type_name",
       "width"
     ],
@@ -31357,6 +31881,7 @@
       "render_target_count",
       "render_target_cube_bytes",
       "render_target_volume_bytes",
+      "to_dict",
       "total_bytes"
     ],
     "BridgeRenderedNode": [
@@ -31365,7 +31890,8 @@
       "node_guid",
       "pins",
       "size",
-      "title"
+      "title",
+      "to_dict"
     ],
     "BridgeRenderedPin": [
       "direction",
@@ -31374,20 +31900,23 @@
       "is_exec",
       "is_hidden",
       "name",
-      "node_offset"
+      "node_offset",
+      "to_dict"
     ],
     "BridgeReplaceNodeReport": [
       "dropped_pins",
       "message",
       "new_node_guid",
       "reconnected_pins",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeRetargetBatchResult": [
       "created_asset_paths",
       "error",
       "failed_source_asset_paths",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeRichCurveKey": [
       "arrive_tangent",
@@ -31398,6 +31927,7 @@
       "tangent_mode",
       "tangent_weight_mode",
       "time",
+      "to_dict",
       "value"
     ],
     "BridgeRigElementInfo": [
@@ -31412,16 +31942,19 @@
       "parent_name",
       "parent_type",
       "tags",
+      "to_dict",
       "type"
     ],
     "BridgeRigLayoutResult": [
       "layer_count",
       "nodes_positioned",
       "success",
+      "to_dict",
       "warnings"
     ],
     "BridgeRigNamedTransform": [
       "name",
+      "to_dict",
       "transform",
       "type"
     ],
@@ -31429,19 +31962,22 @@
       "asset_path",
       "error",
       "name",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeRigPropertyInfo": [
       "category",
       "display_name",
       "editable",
       "path",
+      "to_dict",
       "type",
       "value"
     ],
     "BridgeRigPropertyResult": [
       "error",
       "success",
+      "to_dict",
       "type",
       "value"
     ],
@@ -31450,6 +31986,7 @@
       "deprecated",
       "display_name",
       "kind",
+      "to_dict",
       "type_path"
     ],
     "BridgeRigVMGraphInfo": [
@@ -31457,11 +31994,13 @@
       "link_count",
       "name",
       "node_count",
-      "node_path"
+      "node_path",
+      "to_dict"
     ],
     "BridgeRigVMLinkInfo": [
       "source_pin_path",
-      "target_pin_path"
+      "target_pin_path",
+      "to_dict"
     ],
     "BridgeRigVMNodeInfo": [
       "class_name",
@@ -31469,7 +32008,8 @@
       "path",
       "pins",
       "position",
-      "title"
+      "title",
+      "to_dict"
     ],
     "BridgeRigVMPinInfo": [
       "array",
@@ -31479,13 +32019,15 @@
       "direction",
       "linked",
       "name",
-      "path"
+      "path",
+      "to_dict"
     ],
     "BridgeRigValidationIssue": [
       "code",
       "message",
       "severity",
-      "subject"
+      "subject",
+      "to_dict"
     ],
     "BridgeRigValidationReport": [
       "compiled",
@@ -31495,6 +32037,7 @@
       "issues",
       "saved",
       "success",
+      "to_dict",
       "warning_count"
     ],
     "BridgeScreenshotResult": [
@@ -31504,16 +32047,19 @@
       "height",
       "source",
       "success",
+      "to_dict",
       "width"
     ],
     "BridgeSearchableNameRef": [
       "struct_type",
+      "to_dict",
       "value_name"
     ],
     "BridgeSelectedNode": [
       "node_class",
       "node_guid",
-      "title"
+      "title",
+      "to_dict"
     ],
     "BridgeShaderCompileStatus": [
       "error",
@@ -31521,7 +32067,8 @@
       "found",
       "pending_assets_global",
       "quality_level",
-      "shader_map_ready"
+      "shader_map_ready",
+      "to_dict"
     ],
     "BridgeShaderSnippet": [
       "description",
@@ -31529,7 +32076,8 @@
       "min_feature_level",
       "name",
       "signature",
-      "source"
+      "source",
+      "to_dict"
     ],
     "BridgeSkeletalMeshInfo": [
       "asset_path",
@@ -31546,7 +32094,8 @@
       "num_sockets",
       "physics_asset_path",
       "skeleton_path",
-      "socket_names"
+      "socket_names",
+      "to_dict"
     ],
     "BridgeSmartObjectBehaviorInfo": [
       "class_path",
@@ -31554,19 +32103,22 @@
       "name",
       "object_path",
       "property_count",
-      "slot_id"
+      "slot_id",
+      "to_dict"
     ],
     "BridgeSmartObjectBindableStructInfo": [
       "id",
       "kind",
       "name",
+      "to_dict",
       "type_path"
     ],
     "BridgeSmartObjectBindingInfo": [
       "source_id",
       "source_path",
       "target_id",
-      "target_path"
+      "target_path",
+      "to_dict"
     ],
     "BridgeSmartObjectClaimResult": [
       "behavior_object_path",
@@ -31577,6 +32129,7 @@
       "slot_state",
       "smart_object_handle",
       "success",
+      "to_dict",
       "user_actor_path"
     ],
     "BridgeSmartObjectCollectionEntryInfo": [
@@ -31587,6 +32140,7 @@
       "index",
       "smart_object_handle",
       "tags",
+      "to_dict",
       "transform"
     ],
     "BridgeSmartObjectCollectionInfo": [
@@ -31596,6 +32150,7 @@
       "bounds_min",
       "entry_count",
       "registered",
+      "to_dict",
       "world_type"
     ],
     "BridgeSmartObjectComponentInfo": [
@@ -31612,13 +32167,15 @@
       "owner_path",
       "registered_handle",
       "registration_type",
+      "to_dict",
       "transform",
       "world_type"
     ],
     "BridgeSmartObjectCreateResult": [
       "asset_path",
       "error",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeSmartObjectDefinitionDataInfo": [
       "annotation",
@@ -31628,6 +32185,7 @@
       "index",
       "property_count",
       "slot_id",
+      "to_dict",
       "type_path"
     ],
     "BridgeSmartObjectDefinitionInfo": [
@@ -31648,6 +32206,7 @@
       "preview_validation_filter_class_path",
       "root_bindable_id",
       "slot_count",
+      "to_dict",
       "user_tag_filter_json",
       "user_tags_filtering_policy",
       "valid",
@@ -31664,6 +32223,7 @@
       "project_navigation_location",
       "search_location",
       "selection_method",
+      "to_dict",
       "trace_ground_location",
       "use_slot_location_as_fallback",
       "use_up_axis_locked_rotation",
@@ -31678,11 +32238,13 @@
       "rotation",
       "slot_handle",
       "tags",
+      "to_dict",
       "valid"
     ],
     "BridgeSmartObjectParameterInfo": [
       "id",
       "name",
+      "to_dict",
       "type",
       "value"
     ],
@@ -31693,12 +32255,14 @@
       "editable",
       "inherited",
       "path",
+      "to_dict",
       "type",
       "value"
     ],
     "BridgeSmartObjectPropertyResult": [
       "error",
       "success",
+      "to_dict",
       "type",
       "value"
     ],
@@ -31716,7 +32280,8 @@
       "slot_handle",
       "slot_state",
       "slot_transform",
-      "smart_object_handle"
+      "smart_object_handle",
+      "to_dict"
     ],
     "BridgeSmartObjectRuntimeSlotInfo": [
       "activity_tags",
@@ -31730,7 +32295,8 @@
       "slot_index",
       "slot_state",
       "slot_transform",
-      "smart_object_handle"
+      "smart_object_handle",
+      "to_dict"
     ],
     "BridgeSmartObjectSlotInfo": [
       "activity_tags",
@@ -31744,6 +32310,7 @@
       "offset",
       "rotation",
       "runtime_tags",
+      "to_dict",
       "user_tag_filter_json"
     ],
     "BridgeSmartObjectTypeInfo": [
@@ -31752,16 +32319,19 @@
       "allowed_by_schema",
       "display_name",
       "kind",
+      "to_dict",
       "type_path"
     ],
     "BridgeSmartObjectValidationMessage": [
       "message",
-      "severity"
+      "severity",
+      "to_dict"
     ],
     "BridgeSmartObjectValidationResult": [
       "error",
       "messages",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeSmartObjectWorldConditionInfo": [
       "display_name",
@@ -31771,6 +32341,7 @@
       "operator",
       "property_count",
       "slot_id",
+      "to_dict",
       "type_path"
     ],
     "BridgeSocketInfo": [
@@ -31778,7 +32349,8 @@
       "relative_location",
       "relative_rotation",
       "relative_scale",
-      "socket_name"
+      "socket_name",
+      "to_dict"
     ],
     "BridgeSoundInfo": [
       "asset_path",
@@ -31788,7 +32360,8 @@
       "looping",
       "num_channels",
       "sample_rate",
-      "sound_kind"
+      "sound_kind",
+      "to_dict"
     ],
     "BridgeSpawnableAction": [
       "category",
@@ -31798,11 +32371,13 @@
       "owning_class",
       "owning_class_path",
       "title",
+      "to_dict",
       "tooltip"
     ],
     "BridgeStateMachineInfo": [
       "name",
       "states",
+      "to_dict",
       "transitions"
     ],
     "BridgeStateTreeAssetInfo": [
@@ -31820,6 +32395,7 @@
       "root_state_count",
       "schema_class_path",
       "state_count",
+      "to_dict",
       "transition_count"
     ],
     "BridgeStateTreeBindableStructInfo": [
@@ -31827,6 +32403,7 @@
       "id",
       "name",
       "section",
+      "to_dict",
       "type_path"
     ],
     "BridgeStateTreeBindingInfo": [
@@ -31834,10 +32411,12 @@
       "source_id",
       "source_path",
       "target_id",
-      "target_path"
+      "target_path",
+      "to_dict"
     ],
     "BridgeStateTreeBreakpointInfo": [
       "item_id",
+      "to_dict",
       "type"
     ],
     "BridgeStateTreeCompileMessage": [
@@ -31846,13 +32425,15 @@
       "message",
       "severity",
       "state_id",
-      "state_path"
+      "state_path",
+      "to_dict"
     ],
     "BridgeStateTreeCompileResult": [
       "error",
       "messages",
       "ready_to_run",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeStateTreeComponentInfo": [
       "active_state_names",
@@ -31864,12 +32445,14 @@
       "run_status",
       "running",
       "state_tree_asset_path",
+      "to_dict",
       "world_type"
     ],
     "BridgeStateTreeCreateResult": [
       "asset_path",
       "error",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeStateTreeNodeInfo": [
       "blueprint_node",
@@ -31883,7 +32466,8 @@
       "name",
       "node_type_path",
       "owner_id",
-      "scope"
+      "scope",
+      "to_dict"
     ],
     "BridgeStateTreeNodeTypeInfo": [
       "allowed_by_schema",
@@ -31891,12 +32475,14 @@
       "display_name",
       "instance_type_path",
       "kind",
+      "to_dict",
       "type_path"
     ],
     "BridgeStateTreeParameterInfo": [
       "id",
       "name",
       "overridden",
+      "to_dict",
       "type",
       "value"
     ],
@@ -31908,6 +32494,7 @@
       "editable",
       "inherited",
       "path",
+      "to_dict",
       "type",
       "usage",
       "value"
@@ -31915,6 +32502,7 @@
     "BridgeStateTreePropertyResult": [
       "error",
       "success",
+      "to_dict",
       "type_path",
       "value"
     ],
@@ -31937,6 +32525,7 @@
       "tag",
       "task_count",
       "tasks_completion",
+      "to_dict",
       "transition_count",
       "type"
     ],
@@ -31954,6 +32543,7 @@
       "target_state_id",
       "target_state_name",
       "target_type",
+      "to_dict",
       "trigger"
     ],
     "BridgeStaticMeshInfo": [
@@ -31970,21 +32560,25 @@
       "num_lo_ds",
       "num_sockets",
       "num_uv_channels",
-      "socket_names"
+      "socket_names",
+      "to_dict"
     ],
     "BridgeStreamingLevel": [
       "loaded",
       "package_name",
+      "to_dict",
       "visible"
     ],
     "BridgeStructCreateResult": [
       "error",
       "path",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeStructInfo": [
       "path",
       "status",
+      "to_dict",
       "tooltip",
       "variable_count"
     ],
@@ -31993,20 +32587,23 @@
       "edit_on_instance",
       "guid",
       "name",
+      "to_dict",
       "tooltip",
       "type_string"
     ],
     "BridgeTagRedirectEntry": [
       "new_tag",
       "old_tag",
-      "source_name"
+      "source_name",
+      "to_dict"
     ],
     "BridgeTagReference": [
       "asset_class",
       "asset_path",
       "context",
       "location",
-      "matched_tag"
+      "matched_tag",
+      "to_dict"
     ],
     "BridgeTagReferenceReport": [
       "assets_matched",
@@ -32016,6 +32613,7 @@
       "references",
       "scan_duration_ms",
       "tag_query",
+      "to_dict",
       "truncated"
     ],
     "BridgeTagSourceInfo": [
@@ -32025,13 +32623,15 @@
       "is_restricted",
       "source_location",
       "source_type",
-      "tag_string"
+      "tag_string",
+      "to_dict"
     ],
     "BridgeTagSourceListing": [
       "config_file_path",
       "is_writable",
       "source_name",
-      "source_type"
+      "source_type",
+      "to_dict"
     ],
     "BridgeTextureInfo": [
       "asset_path",
@@ -32044,12 +32644,14 @@
       "pixel_format",
       "resource_size_bytes",
       "srgb",
+      "to_dict",
       "width"
     ],
     "BridgeTextureRefreshResult": [
       "error",
       "found",
       "success",
+      "to_dict",
       "was_compiling"
     ],
     "BridgeTextureStreamingRow": [
@@ -32059,6 +32661,7 @@
       "resident_bytes",
       "resident_mip_count",
       "texture_path",
+      "to_dict",
       "wanted_bytes",
       "wanted_mip_count"
     ],
@@ -32069,7 +32672,8 @@
       "num_streaming_textures",
       "pool_size_bytes",
       "required_pool_bytes",
-      "rows"
+      "rows",
+      "to_dict"
     ],
     "BridgeTimelineInfo": [
       "auto_play",
@@ -32077,46 +32681,55 @@
       "loop",
       "name",
       "replicated",
+      "to_dict",
       "tracks"
     ],
     "BridgeTimelineTrack": [
+      "to_dict",
       "track_name",
       "track_type"
     ],
     "BridgeTraceChannelInfo": [
       "description",
       "enabled",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeTraceStartResult": [
       "channels",
       "error",
       "path",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeTraceState": [
       "active",
       "channels",
       "current_size_bytes",
       "path",
-      "started_at_utc"
+      "started_at_utc",
+      "to_dict"
     ],
     "BridgeTraceStopResult": [
       "duration_seconds",
       "path",
       "size_bytes",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeTransform": [
       "location",
       "rotation",
-      "scale"
+      "scale",
+      "to_dict"
     ],
     "BridgeUObjectClassCount": [
       "class_name",
-      "count"
+      "count",
+      "to_dict"
     ],
     "BridgeUObjectStats": [
+      "to_dict",
       "top_classes",
       "total_objects",
       "unique_classes"
@@ -32129,6 +32742,7 @@
       "is_struct_value",
       "metadata",
       "name",
+      "to_dict",
       "type_name"
     ],
     "BridgeVariableInfo": [
@@ -32139,26 +32753,31 @@
       "instance_editable",
       "name",
       "replication_condition",
+      "to_dict",
       "type"
     ],
     "BridgeVariableSummary": [
       "name",
+      "to_dict",
       "type"
     ],
     "BridgeViewportCamera": [
       "fov",
       "location",
-      "rotation"
+      "rotation",
+      "to_dict"
     ],
     "BridgeVirtualBoneInfo": [
       "source_bone_name",
       "target_bone_name",
+      "to_dict",
       "virtual_bone_name"
     ],
     "BridgeWidgetAnimTrack": [
       "display_name",
       "key_count",
       "property_name",
+      "to_dict",
       "track_type",
       "widget_name"
     ],
@@ -32166,12 +32785,22 @@
       "display_rate",
       "duration",
       "name",
+      "to_dict",
       "tracks"
+    ],
+    "BridgeWidgetBatchResult": [
+      "applied_operations",
+      "error",
+      "messages",
+      "rolled_back",
+      "success",
+      "to_dict"
     ],
     "BridgeWidgetBindingInfo": [
       "function_name",
       "kind",
       "property_name",
+      "to_dict",
       "widget_name"
     ],
     "BridgeWidgetClassInfo": [
@@ -32181,19 +32810,23 @@
       "display_name",
       "is_abstract",
       "is_panel",
-      "name"
+      "name",
+      "to_dict"
     ],
     "BridgeWidgetColorKey": [
       "time",
+      "to_dict",
       "value"
     ],
     "BridgeWidgetEventInfo": [
       "event_name",
       "handler_name",
+      "to_dict",
       "widget_name"
     ],
     "BridgeWidgetFloatKey": [
       "time",
+      "to_dict",
       "value"
     ],
     "BridgeWidgetInfo": [
@@ -32201,6 +32834,7 @@
       "name",
       "parent_name",
       "slot_type",
+      "to_dict",
       "visibility",
       "widget_class"
     ],
@@ -32208,24 +32842,36 @@
       "error",
       "name",
       "path",
-      "success"
+      "success",
+      "to_dict"
     ],
     "BridgeWidgetPropertyValue": [
       "name",
+      "to_dict",
       "type",
       "value"
+    ],
+    "BridgeWidgetRenderResult": [
+      "error",
+      "height",
+      "output_file",
+      "success",
+      "to_dict",
+      "width"
     ],
     "BridgeWidgetTransformKey": [
       "angle",
       "scale",
       "shear",
       "time",
+      "to_dict",
       "translation"
     ],
     "BridgeWidgetValidationIssue": [
       "code",
       "message",
       "severity",
+      "to_dict",
       "widget_name"
     ],
     "BridgeWidgetValidationReport": [
@@ -32234,14 +32880,16 @@
       "compiled",
       "found",
       "issues",
-      "saved"
+      "saved",
+      "to_dict"
     ],
     "BridgeWireIAResult": [
       "call_node_guid",
       "event_node_guid",
       "failure_reason",
+      "to_dict",
       "wired"
     ]
   },
-  "ue_version": "5.7.1-48512491+++UE5+Release-5.7"
+  "ue_version": "5.8.3-0+UE5"
 }

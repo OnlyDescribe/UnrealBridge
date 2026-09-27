@@ -214,6 +214,50 @@ struct FBridgeLiveWidgetInfo
 	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG|Runtime") FVector2D AbsoluteSize = FVector2D::ZeroVector;
 };
 
+/** Result of an atomic, declarative WidgetTree edit batch. */
+USTRUCT(BlueprintType)
+struct FBridgeWidgetBatchResult
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	bool bSuccess = false;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	bool bRolledBack = false;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	int32 AppliedOperations = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	FString Error;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	TArray<FString> Messages;
+};
+
+/** Result of rendering a Widget Blueprint without opening PIE or the UMG designer. */
+USTRUCT(BlueprintType)
+struct FBridgeWidgetRenderResult
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	bool bSuccess = false;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	FString OutputFile;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	int32 Width = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	int32 Height = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "UnrealBridge|UMG")
+	FString Error;
+};
+
 /**
  * Complete Widget Blueprint authoring, MVVM, animation, UI-material assignment,
  * and live validation surface for UnrealBridge.
@@ -259,6 +303,21 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|UMG")
 	static bool SetWidgetIsVariable(
 		const FString& WidgetBlueprintPath, const FString& WidgetName, bool bIsVariable);
+
+	/** Render a compiled Widget Blueprint through Slate into a transparent PNG. */
+	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|UMG")
+	static FBridgeWidgetRenderResult RenderWidgetBlueprintToPNG(
+		const FString& WidgetBlueprintPath, int32 LogicalWidth, int32 LogicalHeight,
+		float Scale, const FString& OutputFile);
+
+	/**
+	 * Validate and apply create/set/move/reorder/delete operations as one
+	 * editor transaction. Delete operations require confirm_delete=true.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|UMG")
+	static FBridgeWidgetBatchResult ApplyWidgetTreeBatch(
+		const FString& WidgetBlueprintPath, const FString& PatchJson,
+		bool bCompileAfter, bool bSaveAfter);
 
 	/** Get the widget hierarchy as a flat parent-linked list. */
 	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|UMG")

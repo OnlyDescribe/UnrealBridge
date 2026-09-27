@@ -55,3 +55,4 @@ build_matrix_report.md
 /Plugin/*/Binaries/
 /Plugin/*/Intermediate/
 /Plugin/*/Saved/
+/Plugin/*/DerivedDataCache/

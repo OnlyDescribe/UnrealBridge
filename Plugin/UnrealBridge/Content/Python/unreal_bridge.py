@@ -16,8 +16,8 @@ structural rather than mnemonic.
 
 import unreal
 
-_GENERATED_AT = '2026-08-30T15:57:44+00:00'
-_UE_VERSION = '5.7.1-48512491+++UE5+Release-5.7'
+_GENERATED_AT = '2026-09-27T10:28:50+00:00'
+_UE_VERSION = '5.8.3-0+UE5'
 
 class Anim:
     """Wraps unreal.UnrealBridgeAnimLibrary (kwargs-only)."""
@@ -161,6 +161,11 @@ class Anim:
     def get_anim_graph_info(*, anim_blueprint_path):
         """X.get_anim_graph_info(anim_blueprint_path) -> Array[BridgeStateMachineInfo]"""
         return unreal.UnrealBridgeAnimLibrary.get_anim_graph_info(anim_blueprint_path)
+
+    @staticmethod
+    def get_anim_graph_node_object_path(*, anim_blueprint_path, graph_name, node_guid):
+        """X.get_anim_graph_node_object_path(anim_blueprint_path, graph_name, node_guid) -> str"""
+        return unreal.UnrealBridgeAnimLibrary.get_anim_graph_node_object_path(anim_blueprint_path, graph_name, node_guid)
 
     @staticmethod
     def get_anim_graph_nodes(*, anim_blueprint_path):
@@ -311,6 +316,11 @@ class Anim:
     def rename_skeleton_socket(*, skeleton_path, old_name, new_name):
         """X.rename_skeleton_socket(skeleton_path, old_name, new_name) -> bool"""
         return unreal.UnrealBridgeAnimLibrary.rename_skeleton_socket(skeleton_path, old_name, new_name)
+
+    @staticmethod
+    def repair_imported_anim_sequence_tracks(*, sequence_paths, secondary_motion_bone_prefixes, convert_ue_anim_additive_scale):
+        """X.repair_imported_anim_sequence_tracks(sequence_paths, secondary_motion_bone_prefixes, convert_ue_anim_additive_scale) -> Array[str]"""
+        return unreal.UnrealBridgeAnimLibrary.repair_imported_anim_sequence_tracks(sequence_paths, secondary_motion_bone_prefixes, convert_ue_anim_additive_scale)
 
     @staticmethod
     def set_anim_graph_node_position(*, anim_blueprint_path, graph_name, node_guid, pos_x, pos_y):
@@ -555,6 +565,11 @@ class Asset:
     def get_total_disk_size_under_path(*, folder_path, class_filter, recursive):
         """X.get_total_disk_size_under_path(folder_path, class_filter, recursive) -> (int64, out_asset_count=int32)"""
         return unreal.UnrealBridgeAssetLibrary.get_total_disk_size_under_path(folder_path, class_filter, recursive)
+
+    @staticmethod
+    def import_ui_textures(*, source_filenames, destination_path, replace_existing, save):
+        """X.import_ui_textures(source_filenames, destination_path, replace_existing, save) -> Array[str]"""
+        return unreal.UnrealBridgeAssetLibrary.import_ui_textures(source_filenames, destination_path, replace_existing, save)
 
     @staticmethod
     def list_assets_under_path(*, folder_path, include_subfolders):
@@ -1902,6 +1917,11 @@ class Editor:
         return unreal.UnrealBridgeEditorLibrary.compile_blueprints(blueprint_paths)
 
     @staticmethod
+    def conform_pie_viewport_size(*, width, height):
+        """X.conform_pie_viewport_size(width, height) -> bool"""
+        return unreal.UnrealBridgeEditorLibrary.conform_pie_viewport_size(width, height)
+
+    @staticmethod
     def create_new_level(*, save_existing):
         """X.create_new_level(save_existing) -> bool"""
         return unreal.UnrealBridgeEditorLibrary.create_new_level(save_existing)
@@ -2507,6 +2527,11 @@ class Editor:
         return unreal.UnrealBridgeEditorLibrary.start_pie()
 
     @staticmethod
+    def start_pie_in_new_window(*, width, height):
+        """X.start_pie_in_new_window(width, height) -> bool"""
+        return unreal.UnrealBridgeEditorLibrary.start_pie_in_new_window(width, height)
+
+    @staticmethod
     def start_simulate():
         """X.start_simulate() -> bool"""
         return unreal.UnrealBridgeEditorLibrary.start_simulate()
@@ -2900,6 +2925,11 @@ class Gameplay:
         return unreal.UnrealBridgeGameplayLibrary.clear_sticky_input(input_action_path)
 
     @staticmethod
+    def click_pie_mouse_button(*, button):
+        """X.click_pie_mouse_button(button) -> BridgePIEMouseInputResult"""
+        return unreal.UnrealBridgeGameplayLibrary.click_pie_mouse_button(button)
+
+    @staticmethod
     def create_input_action(*, package_path, value_type, description="", save=True):
         """X.create_input_action(package_path, value_type, description="", save=True) -> str"""
         return unreal.UnrealBridgeGameplayLibrary.create_input_action(package_path, value_type, description, save)
@@ -3125,6 +3155,11 @@ class Gameplay:
         return unreal.UnrealBridgeGameplayLibrary.get_pawn_max_walk_speed()
 
     @staticmethod
+    def get_pawn_mesh_debug():
+        """X.get_pawn_mesh_debug() -> Map[str, str]"""
+        return unreal.UnrealBridgeGameplayLibrary.get_pawn_mesh_debug()
+
+    @staticmethod
     def get_pawn_right_vector():
         """X.get_pawn_right_vector() -> Vector or None"""
         return unreal.UnrealBridgeGameplayLibrary.get_pawn_right_vector()
@@ -3158,6 +3193,11 @@ class Gameplay:
     def get_pie_frame_number():
         """X.get_pie_frame_number() -> int64"""
         return unreal.UnrealBridgeGameplayLibrary.get_pie_frame_number()
+
+    @staticmethod
+    def get_pie_mouse_input_state():
+        """X.get_pie_mouse_input_state() -> BridgePIEMouseInputState"""
+        return unreal.UnrealBridgeGameplayLibrary.get_pie_mouse_input_state()
 
     @staticmethod
     def get_pie_num_ai_controllers():
@@ -3310,6 +3350,11 @@ class Gameplay:
         return unreal.UnrealBridgeGameplayLibrary.project_world_to_screen(world_location)
 
     @staticmethod
+    def release_all_pie_mouse_buttons():
+        """X.release_all_pie_mouse_buttons() -> BridgePIEMouseInputResult"""
+        return unreal.UnrealBridgeGameplayLibrary.release_all_pie_mouse_buttons()
+
+    @staticmethod
     def remove_ia_mapping_from_imc(*, mapping_context_path, input_action_path, key_name):
         """X.remove_ia_mapping_from_imc(mapping_context_path, input_action_path, key_name) -> bool"""
         return unreal.UnrealBridgeGameplayLibrary.remove_ia_mapping_from_imc(mapping_context_path, input_action_path, key_name)
@@ -3353,6 +3398,21 @@ class Gameplay:
     def respawn_player_pawn():
         """X.respawn_player_pawn() -> bool"""
         return unreal.UnrealBridgeGameplayLibrary.respawn_player_pawn()
+
+    @staticmethod
+    def send_pie_mouse_button(*, button, pressed):
+        """X.send_pie_mouse_button(button, pressed) -> BridgePIEMouseInputResult"""
+        return unreal.UnrealBridgeGameplayLibrary.send_pie_mouse_button(button, pressed)
+
+    @staticmethod
+    def send_pie_mouse_move(*, delta_x, delta_y):
+        """X.send_pie_mouse_move(delta_x, delta_y) -> BridgePIEMouseInputResult"""
+        return unreal.UnrealBridgeGameplayLibrary.send_pie_mouse_move(delta_x, delta_y)
+
+    @staticmethod
+    def send_pie_mouse_wheel(*, wheel_delta):
+        """X.send_pie_mouse_wheel(wheel_delta) -> BridgePIEMouseInputResult"""
+        return unreal.UnrealBridgeGameplayLibrary.send_pie_mouse_wheel(wheel_delta)
 
     @staticmethod
     def set_actor_time_dilation(*, actor_name, scale):
@@ -6848,6 +6908,11 @@ class UMG:
         return unreal.UnrealBridgeUMGLibrary.add_widget_animation_transform_keys(widget_blueprint_path, animation_name, widget_name, keys, interpolation)
 
     @staticmethod
+    def apply_widget_tree_batch(*, widget_blueprint_path, patch_json, compile_after, save_after):
+        """X.apply_widget_tree_batch(widget_blueprint_path, patch_json, compile_after, save_after) -> BridgeWidgetBatchResult"""
+        return unreal.UnrealBridgeUMGLibrary.apply_widget_tree_batch(widget_blueprint_path, patch_json, compile_after, save_after)
+
+    @staticmethod
     def click_live_button(*, instance_handle, widget_name):
         """X.click_live_button(instance_handle, widget_name) -> bool"""
         return unreal.UnrealBridgeUMGLibrary.click_live_button(instance_handle, widget_name)
@@ -6981,6 +7046,11 @@ class UMG:
     def rename_widget(*, widget_blueprint_path, widget_name, new_name):
         """X.rename_widget(widget_blueprint_path, widget_name, new_name) -> bool"""
         return unreal.UnrealBridgeUMGLibrary.rename_widget(widget_blueprint_path, widget_name, new_name)
+
+    @staticmethod
+    def render_widget_blueprint_to_png(*, widget_blueprint_path, logical_width, logical_height, scale, output_file):
+        """X.render_widget_blueprint_to_png(widget_blueprint_path, logical_width, logical_height, scale, output_file) -> BridgeWidgetRenderResult"""
+        return unreal.UnrealBridgeUMGLibrary.render_widget_blueprint_to_png(widget_blueprint_path, logical_width, logical_height, scale, output_file)
 
     @staticmethod
     def reparent_widget(*, widget_blueprint_path, widget_name, new_parent_name, insert_index):

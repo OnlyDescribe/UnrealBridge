@@ -57,6 +57,7 @@
 #include "EditorModeManager.h"
 #include "UnrealWidget.h"
 #include "Settings/LevelEditorViewportSettings.h"
+#include "Settings/LevelEditorPlaySettings.h"
 #include "Settings/EditorLoadingSavingSettings.h"
 #include "ISourceControlModule.h"
 #include "ISourceControlProvider.h"
@@ -68,6 +69,8 @@
 #include "Misc/FileHelper.h"
 #include "UnrealClient.h"
 #include "Engine/GameViewportClient.h"
+#include "Widgets/SViewport.h"
+#include "Widgets/SWindow.h"
 #include "Engine/SceneCapture2D.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -491,6 +494,95 @@ bool UUnrealBridgeEditorLibrary::StartPIE()
 	// The request is deferred to the next editor tick; kick it so PIE actually
 	// starts (and spawns the default pawn) without requiring an external tick.
 	GEditor->StartQueuedPlaySessionRequest();
+	return true;
+}
+
+bool UUnrealBridgeEditorLibrary::StartPIEInNewWindow(int32 Width, int32 Height)
+{
+	if (!GEditor || Width <= 0 || Height <= 0)
+	{
+		return false;
+	}
+	if (GEditor->PlayWorld)
+	{
+		return true;
+	}
+
+	FRequestPlaySessionParams Params;
+	Params.WorldType = EPlaySessionWorldType::PlayInEditor;
+
+	// A transient copy avoids changing the user's persistent Editor Preferences.
+	ULevelEditorPlaySettings* PlaySettings = DuplicateObject<ULevelEditorPlaySettings>(
+		GetDefault<ULevelEditorPlaySettings>(), GetTransientPackage());
+	if (!PlaySettings)
+	{
+		return false;
+	}
+	PlaySettings->NewWindowWidth = Width;
+	PlaySettings->NewWindowHeight = Height;
+	PlaySettings->CenterNewWindow = true;
+	Params.EditorPlaySettings = PlaySettings;
+
+	// Preserve the existing StartPIE behavior of spawning from the active
+	// editor camera when the level has no PlayerStart, but deliberately leave
+	// DestinationSlateViewport unset so UE creates a correctly-sized window.
+	if (FModuleManager::Get().IsModuleLoaded("LevelEditor"))
+	{
+		FLevelEditorModule& LE = FModuleManager::GetModuleChecked<FLevelEditorModule>("LevelEditor");
+		TSharedPtr<IAssetViewport> ActiveViewport = LE.GetFirstActiveViewport();
+		if (ActiveViewport.IsValid())
+		{
+			FEditorViewportClient& VC = ActiveViewport->GetAssetViewportClient();
+			Params.StartLocation = VC.GetViewLocation();
+			Params.StartRotation = VC.GetViewRotation();
+		}
+	}
+
+	GEditor->RequestPlaySession(Params);
+	GEditor->StartQueuedPlaySessionRequest();
+	return true;
+}
+
+bool UUnrealBridgeEditorLibrary::ConformPIEViewportSize(int32 Width, int32 Height)
+{
+	if (Width <= 0 || Height <= 0 || !GEngine || !GEngine->GameViewport ||
+		!GEngine->GameViewport->Viewport || !FSlateApplication::IsInitialized())
+	{
+		return false;
+	}
+
+	const TSharedPtr<SViewport> ViewportWidget = GEngine->GameViewport->GetGameViewportWidget();
+	if (!ViewportWidget.IsValid())
+	{
+		return false;
+	}
+
+	const TSharedPtr<SWindow> ViewportWindow =
+		FSlateApplication::Get().FindWidgetWindow(ViewportWidget.ToSharedRef());
+	if (!ViewportWindow.IsValid())
+	{
+		return false;
+	}
+
+	const FIntPoint CurrentViewportSize = GEngine->GameViewport->Viewport->GetSizeXY();
+	if (CurrentViewportSize.X <= 0 || CurrentViewportSize.Y <= 0)
+	{
+		return false;
+	}
+
+	// PIE's requested window client size and the actual game viewport can differ
+	// because of platform chrome and DPI policy. Adjust by the measured delta
+	// instead of baking in a platform-specific pixel offset.
+	const FVector2D CurrentClientSize = ViewportWindow->GetClientSizeInScreen();
+	const FVector2D TargetClientSize(
+		CurrentClientSize.X + static_cast<double>(Width - CurrentViewportSize.X),
+		CurrentClientSize.Y + static_cast<double>(Height - CurrentViewportSize.Y));
+	if (TargetClientSize.X <= 0.0 || TargetClientSize.Y <= 0.0)
+	{
+		return false;
+	}
+
+	ViewportWindow->Resize(TargetClientSize);
 	return true;
 }
 

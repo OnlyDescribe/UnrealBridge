@@ -677,6 +677,19 @@ public:
 	static bool SetAnimSequenceRateScale(const FString& SequencePath, float RateScale);
 
 	/**
+	 * Repair UEAnim-imported bone tracks in one or more AnimSequences.
+	 * Non-additive sequences can drop project-specific secondary-motion tracks
+	 * by prefix. Additive sequences with clearly zero-centered raw scale keys
+	 * are restored to identity-centered raw scale before Unreal evaluates the
+	 * additive delta. Returns one tab-separated summary row per input path.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|Animation")
+	static TArray<FString> RepairImportedAnimSequenceTracks(
+		const TArray<FString>& SequencePaths,
+		const TArray<FString>& SecondaryMotionBonePrefixes,
+		bool bConvertUEAnimAdditiveScale);
+
+	/**
 	 * Copy the configured Animation Modifier stack from SourceSequence to every target and apply it.
 	 * Existing target modifiers of the same class are updated in place; unrelated modifiers are preserved.
 	 * Returns the total number of modifier instances successfully applied. Assets are marked dirty but not saved.
@@ -823,6 +836,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|Animation")
 	static FString FindAnimGraphNodeByClass(const FString& AnimBlueprintPath, const FString& GraphName,
 		const FString& ShortClassName);
+
+	/** Return the loadable UObject path for a graph node identified by graph name and GUID. */
+	UFUNCTION(BlueprintCallable, Category = "UnrealBridge|Animation")
+	static FString GetAnimGraphNodeObjectPath(const FString& AnimBlueprintPath, const FString& GraphName,
+		const FString& NodeGuid);
 
 	/**
 	 * Spawn a UAnimGraphNode_SequencePlayer in `GraphName`, bound to SequencePath.
