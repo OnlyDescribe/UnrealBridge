@@ -33,9 +33,10 @@ After reflection changes, regenerate the manifest and kwargs-only wrapper
 with `tools/gen_manifest.py` against the newly built running host editor.
 Offline regeneration of the wrapper alone does not verify reflected APIs.
 
-Keep `main` free of project patches. Fetch and review upstream, then replay the
-small adaptation series on a temporary branch and run tests/build/runtime
-checks before replacing `ue5.8-adapt`. Back up the old branch before rewriting
-history. Publish the fork first, then the host gitlink. Use an explicit
+Keep `main` free of project patches. Fetch and review upstream, then merge
+upstream/main into ue5.8-adapt and run tests/build/runtime checks. Preserve
+published history by default; replay commits only during an explicitly
+authorized history cleanup, with a local recovery bundle. Publish the fork
+first, then the host gitlink. Use an explicit
 `--force-with-lease` only for a reviewed rewrite of a published adaptation
 branch; never force-push upstream or the upstream-mirror `main`.
