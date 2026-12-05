@@ -3,7 +3,7 @@
 - Upstream: https://github.com/TornLux/UnrealBridge (`upstream/main`).
 - Fork: https://github.com/OnlyDescribe/UnrealBridge (`origin`).
 - `main` mirrors upstream. `ue5.8-adapt` carries project extensions on baseline
-  `65fee770` (2026-09-27 refresh).
+  `ce73d4c5` (2026-12-06 refresh).
 
 ## Retained extensions
 

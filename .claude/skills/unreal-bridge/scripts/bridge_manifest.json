@@ -36,7 +36,7 @@
       "TIMER"
     ]
   },
-  "generated_at": "2026-09-27T10:46:35+00:00",
+  "generated_at": "2026-12-05T17:32:53+00:00",
   "libraries": {
     "UnrealBridgeAnimLibrary": {
       "functions": {
@@ -1885,6 +1885,30 @@
             }
           ],
           "returns": "bool"
+        },
+        "duplicate_asset": {
+          "doc": "X.duplicate_asset(source_asset_path, destination_asset_path, save=False) -> BridgeAssetDuplicateResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "source_asset_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "destination_asset_path",
+              "type": ""
+            },
+            {
+              "default": "False",
+              "has_default": true,
+              "name": "save",
+              "type": ""
+            }
+          ],
+          "returns": "BridgeAssetDuplicateResult"
         },
         "find_assets_referencing_searchable_name": {
           "doc": "X.find_assets_referencing_searchable_name(struct_type, value_name, package_path_filter, max_results) -> Array[str]",
@@ -9806,6 +9830,24 @@
           "params": [],
           "returns": "bool"
         },
+        "save_current_level_as": {
+          "doc": "X.save_current_level_as(asset_path, overwrite=False) -> bool",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "asset_path",
+              "type": ""
+            },
+            {
+              "default": "False",
+              "has_default": true,
+              "name": "overwrite",
+              "type": ""
+            }
+          ],
+          "returns": "bool"
+        },
         "set_auto_save_enabled": {
           "doc": "X.set_auto_save_enabled(enabled) -> bool",
           "params": [
@@ -13541,6 +13583,30 @@
           ],
           "returns": "bool"
         },
+        "append_dynamic_mesh": {
+          "doc": "X.append_dynamic_mesh(target_handle, source_handle, transform) -> bool",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "target_handle",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "source_handle",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "transform",
+              "type": ""
+            }
+          ],
+          "returns": "bool"
+        },
         "append_sphere": {
           "doc": "X.append_sphere(handle, origin, radius, resolution_uv) -> bool",
           "params": [
@@ -13653,6 +13719,24 @@
             }
           ],
           "returns": "BridgeMeshInfo"
+        },
+        "get_mesh_triangle_vertices": {
+          "doc": "X.get_mesh_triangle_vertices(handle, max_triangles=100000) -> Array[Vector]",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "handle",
+              "type": ""
+            },
+            {
+              "default": "100000",
+              "has_default": true,
+              "name": "max_triangles",
+              "type": ""
+            }
+          ],
+          "returns": "Array[Vector]"
         },
         "list_dynamic_mesh_handles": {
           "doc": "X.list_dynamic_mesh_handles() -> Array[int32]",
@@ -13845,7 +13929,7 @@
           "returns": "bool"
         },
         "mesh_uv_unwrap": {
-          "doc": "X.mesh_uv_unwrap(handle, method) -> bool",
+          "doc": "X.mesh_uv_unwrap(handle, method, projection_size_cm=0.000000) -> bool",
           "params": [
             {
               "default": null,
@@ -13857,6 +13941,12 @@
               "default": null,
               "has_default": false,
               "name": "method",
+              "type": ""
+            },
+            {
+              "default": "0.000000",
+              "has_default": true,
+              "name": "projection_size_cm",
               "type": ""
             }
           ],
@@ -19727,6 +19817,42 @@
     },
     "UnrealBridgePCGLibrary": {
       "functions": {
+        "add_pcg_graph_node": {
+          "doc": "X.add_pcg_graph_node(graph_path, settings_class_path, title, position_x, position_y) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "settings_class_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "title",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "position_x",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "position_y",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
         "cleanup_pcg_component": {
           "doc": "X.cleanup_pcg_component(actor_label, component_name, remove_components=False) -> bool",
           "params": [
@@ -19750,6 +19876,150 @@
             }
           ],
           "returns": "bool"
+        },
+        "configure_pcg_static_mesh_spawner": {
+          "doc": "X.configure_pcg_static_mesh_spawner(graph_path, node_path, mesh_paths, weights, material_overrides, collision_profile_name, cast_shadow=True) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "node_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "mesh_paths",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "weights",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "material_overrides",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "collision_profile_name",
+              "type": ""
+            },
+            {
+              "default": "True",
+              "has_default": true,
+              "name": "cast_shadow",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
+        "connect_pcg_graph_nodes": {
+          "doc": "X.connect_pcg_graph_nodes(graph_path, source_node_path, source_pin, target_node_path, target_pin) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "source_node_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "source_pin",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "target_node_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "target_pin",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
+        "create_pcg_graph": {
+          "doc": "X.create_pcg_graph(asset_path, save=False) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "asset_path",
+              "type": ""
+            },
+            {
+              "default": "False",
+              "has_default": true,
+              "name": "save",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
+        "create_pcg_spline_actor": {
+          "doc": "X.create_pcg_spline_actor(graph_path, actor_label, points, seed=0) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "actor_label",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "points",
+              "type": ""
+            },
+            {
+              "default": "0",
+              "has_default": true,
+              "name": "seed",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
+        "get_pcg_actor_mesh_outputs": {
+          "doc": "X.get_pcg_actor_mesh_outputs(actor_label) -> Array[BridgePCGMeshOutput]",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "actor_label",
+              "type": ""
+            }
+          ],
+          "returns": "Array[BridgePCGMeshOutput]"
         },
         "get_pcg_component_overrides": {
           "doc": "X.get_pcg_component_overrides(actor_label, component_name) -> Array[BridgePCGOverrideEntry]",
@@ -19787,6 +20057,18 @@
           ],
           "returns": "BridgePCGComponentState"
         },
+        "get_pcg_graph_nodes": {
+          "doc": "X.get_pcg_graph_nodes(graph_path) -> Array[BridgePCGNodeInfo]",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            }
+          ],
+          "returns": "Array[BridgePCGNodeInfo]"
+        },
         "list_pcg_components_in_level": {
           "doc": "X.list_pcg_components_in_level(level_filter, max=200) -> Array[BridgePCGComponentEntry]",
           "params": [
@@ -19823,6 +20105,30 @@
           ],
           "returns": "Array[str]"
         },
+        "set_pcg_component_graph": {
+          "doc": "X.set_pcg_component_graph(actor_label, component_name, graph_path) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "actor_label",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "component_name",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "graph_path",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
+        },
         "set_pcg_component_override": {
           "doc": "X.set_pcg_component_override(actor_label, component_name, name, exported_value) -> bool",
           "params": [
@@ -19852,6 +20158,36 @@
             }
           ],
           "returns": "bool"
+        },
+        "set_pcg_spline_points": {
+          "doc": "X.set_pcg_spline_points(actor_label, component_name, points, closed_loop=False) -> BridgePCGAuthoringResult",
+          "params": [
+            {
+              "default": null,
+              "has_default": false,
+              "name": "actor_label",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "component_name",
+              "type": ""
+            },
+            {
+              "default": null,
+              "has_default": false,
+              "name": "points",
+              "type": ""
+            },
+            {
+              "default": "False",
+              "has_default": true,
+              "name": "closed_loop",
+              "type": ""
+            }
+          ],
+          "returns": "BridgePCGAuthoringResult"
         },
         "trigger_pcg_generate": {
           "doc": "X.trigger_pcg_generate(actor_label, component_name, force=False) -> bool",
@@ -29856,6 +30192,14 @@
       "success",
       "to_dict"
     ],
+    "BridgeAssetDuplicateResult": [
+      "asset_path",
+      "created",
+      "error",
+      "saved",
+      "success",
+      "to_dict"
+    ],
     "BridgeAssetInfo": [
       "asset_name",
       "class_path",
@@ -31457,6 +31801,15 @@
       "path",
       "to_dict"
     ],
+    "BridgePCGAuthoringResult": [
+      "actor_label",
+      "component_name",
+      "error",
+      "object_path",
+      "settings_path",
+      "success",
+      "to_dict"
+    ],
     "BridgePCGComponentEntry": [
       "actor_label",
       "component_name",
@@ -31472,6 +31825,27 @@
       "generating",
       "graph_path",
       "last_generation_iso",
+      "to_dict"
+    ],
+    "BridgePCGMeshOutput": [
+      "bounds_max",
+      "bounds_min",
+      "collision_profile_name",
+      "component_name",
+      "instance_count",
+      "material_paths",
+      "mesh_path",
+      "to_dict"
+    ],
+    "BridgePCGNodeInfo": [
+      "input_pins",
+      "node_path",
+      "output_pins",
+      "position_x",
+      "position_y",
+      "settings_class_path",
+      "settings_path",
+      "title",
       "to_dict"
     ],
     "BridgePCGOverrideEntry": [
