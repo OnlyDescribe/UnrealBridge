@@ -67,7 +67,6 @@ public class UnrealBridge : ModuleRules
 			"PoseSearch",
 			"Chooser",
 			"ChooserEditor",
-			"StructUtils",
 			"PropertyBindingUtils",
 			"StateTreeModule",
 			"StateTreeEditorModule",
