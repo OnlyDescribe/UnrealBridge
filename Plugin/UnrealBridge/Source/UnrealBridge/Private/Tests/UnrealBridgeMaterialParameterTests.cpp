@@ -331,10 +331,12 @@ bool FUnrealBridgeMaterialParameterProductionTest::RunTest(const FString& Parame
 	TestEqual(TEXT("Duplicate rejection performs zero scalar mutation"), ScalarValue, 0.75f);
 
 	Fixture.Package->SetDirtyFlag(false);
+#if UE_VERSION_OLDER_THAN(5, 9, 0)
 	AddExpectedError(
 		TEXT("LoadPackage: SkipPackage: /Game/DefinitelyMissing/T_DoesNotExist"),
 		EAutomationExpectedErrorFlags::Contains,
 		1);
+#endif
 	AddExpectedError(
 		TEXT("Failed to find object 'Texture /Game/DefinitelyMissing/T_DoesNotExist.T_DoesNotExist'"),
 		EAutomationExpectedErrorFlags::Contains,

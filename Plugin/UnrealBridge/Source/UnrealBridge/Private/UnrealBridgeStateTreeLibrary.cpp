@@ -837,7 +837,11 @@ FBridgeStateTreeCompileResult UUnrealBridgeStateTreeLibrary::CompileStateTree(
 	{
 		FBridgeStateTreeCompileMessage Out;
 		Out.Severity = SeverityToString(Message.Severity);
+#if !UE_VERSION_OLDER_THAN(5, 9, 0)
+		Out.Message = Message.Message.ToString();
+#else
 		Out.Message = Message.Message;
+#endif
 		if (Message.State)
 		{
 			Out.StateId = GuidToString(Message.State->ID);

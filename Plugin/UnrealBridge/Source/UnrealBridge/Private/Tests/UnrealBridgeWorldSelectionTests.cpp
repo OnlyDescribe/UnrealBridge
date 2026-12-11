@@ -24,11 +24,12 @@ namespace UnrealBridgeWorldSelectionTests
 		{
 			static int32 NextWorldIndex = 0;
 			const FName WorldName(*FString::Printf(TEXT("UnrealBridgeWorldSelection_%d"), NextWorldIndex++));
+			// Passing GetTransientPackage() for a PIE world stamps PKG_PlayInEditor onto the shared transient package.
 			World = UWorld::CreateWorld(
 				EWorldType::PIE,
 				/*bInformEngineOfWorld=*/ false,
 				WorldName,
-				GetTransientPackage(),
+				/*InWorldPackage=*/ nullptr,
 				/*bAddToRoot=*/ false);
 			if (!World)
 			{
